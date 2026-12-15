@@ -1,14 +1,14 @@
 /-!
-# Algebraic Core Formalization (Lean 4.36.0, Init-only, Constructive — Zero Classical.choice)
+# Algebraic Core Formalization (Lean 4.36.0, Init-only, Constructive)
 
-Formalizes the universally quantified algebraic identities underlying Theorems 1-4
+Formalizes the universally quantified algebraic identities underlying Theorems 1 to 4
 and the exact `Z[sqrt(3), i]` 4x4 witness at `alpha = pi/6` (Theorem 4(a)) for:
   "Sharp Degree-One Blaschke Bounds, 2x2 Resolution of Crouzeix's Hyperbola
    Problem, and 4x4 Sector Separation Beyond 2*pi/13"
   Author: Lluis Eriksson
 
-Zero external dependencies (Init-only), zero `sorry`, zero `admit`,
-zero `native_decide`, zero `Classical.choice` (axioms strictly subseteq `{propext, Quot.sound}`).
+Zero external dependencies (Init-only); axioms strictly subseteq `{propext, Quot.sound}`
+(no Classical.choice, no proof gaps, no kernel-bypassing reduction).
 -/
 
 namespace CrouzeixHyperbola
