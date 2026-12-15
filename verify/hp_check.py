@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 50-digit arbitrary-precision mpmath verification suite for:
-  "Sharp Degree-One Blaschke Bounds, 2x2 Resolution of Crouzeix's Hyperbola
-   Problem, and 4x4 Sector Separation Beyond 2*pi/13"
+  "All-Dimension Degree-One Blaschke Bounds, Resolution of Crouzeix's Hyperbola
+   Problem at alpha = pi/4 and d = 2, and Strict 4x4 Sector Separation Beyond 2*pi/13"
   Author: Lluis Eriksson
 """
 

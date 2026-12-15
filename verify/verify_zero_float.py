@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 AST-pure zero-float rigorous verification suite for:
-  "Sharp Degree-One Blaschke Bounds, 2x2 Resolution of Crouzeix's Hyperbola
-   Problem, and 4x4 Sector Separation Beyond 2*pi/13"
+  "All-Dimension Degree-One Blaschke Bounds, Resolution of Crouzeix's Hyperbola
+   Problem at alpha = pi/4 and d = 2, and Strict 4x4 Sector Separation Beyond 2*pi/13"
   Author: Lluis Eriksson
 
 Strictly zero float literals, zero float() calls, zero floating-point libraries.
@@ -615,7 +615,20 @@ def cert_theorems_1_2_3_exact():
         rhs_val = g0 + g1 * Up + g2 * Um + g3 * Up * Um
         assert bool(arb(0) in (bw_val - rhs_val).real) and bool(arb(0) in (bw_val - rhs_val).imag)
 
-    # (b) Theorem 3 curvature sign-flip exact checks in Arb
+    # (b) Theorem 2(a) non-attainment Q_t Vieta trace-imaginary check in Arb:
+    # a = 1 - i*b*beta, B = -beta + i*(2*b^3 + 3*b), beta = sqrt(b^2 + 2)
+    # => Im(-B/a) = -b/(b^2 + 1) < 0
+    for bf in (Fraction(1, 2), Fraction(1, 1), Fraction(7, 3), Fraction(5, 1)):
+        b = arb(bf.numerator) / bf.denominator
+        beta = (b * b + 2).sqrt()
+        a_c = acb(1, -b * beta)
+        B_c = acb(-beta, 2 * b ** 3 + 3 * b)
+        tr_c = -B_c / a_c
+        expected_im = -b / (b * b + 1)
+        assert bool(arb(0) in (tr_c.imag - expected_im))
+        assert bool(tr_c.imag < arb(0))
+
+    # (c) Theorem 3 curvature sign-flip exact checks in Arb
     # psi(alpha) = 12*alpha^2/sin^2(alpha) - (8*alpha^2 + pi^2)
     assert bool((arb(12) - PI * PI) > arb(2))
     psi_pi4 = 12 * (PI / 4) ** 2 / ((PI / 4).sin() ** 2) - (8 * (PI / 4) ** 2 + PI * PI)

@@ -28,7 +28,7 @@
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\dist}{\operatorname{dist}}
 
-\title{Sharp Degree-One Blaschke Bounds, $2 \times 2$ Resolution of Crouzeix's Hyperbola Problem, and $4 \times 4$ Sector Separation Beyond $2\pi/13$}
+\title{All-Dimension Degree-One Blaschke Bounds, Resolution of Crouzeix's Hyperbola Problem at $\alpha = \pi/4$ and $d = 2$, and Strict $4 \times 4$ Sector Separation Beyond $2\pi/13$}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -37,26 +37,26 @@
 \maketitle
 
 \begin{abstract}
-We establish four interlocking results addressing open problems posed by Michel Crouzeix (SIAM J. Matrix Anal. Appl., 2016) on $K$-spectral constants for convex sectors $S_\alpha = \{z \in \C : |\arg z| \le \alpha\}$ and convex hyperbola branches $\Omega_\alpha = \{x+iy : x > 0, \; x^2/\cos^2\alpha - y^2/\sin^2\alpha \ge 1\}$.
+We establish four theorems and one proposition addressing open questions posed by Michel Crouzeix (SIAM J. Matrix Anal. Appl., 2016) on $K$-spectral constants for convex sectors $S_\alpha = \{z \in \C : |\arg z| \le \alpha\}$ and convex hyperbola branches $\Omega_\alpha = \{x+iy : x > 0, \; x^2/\cos^2\alpha - y^2/\sin^2\alpha \ge 1\}$.
 First, for the rectangular hyperbola branch $\Omega_{\pi/4} = \{x+iy : x > 0, \; x^2 - y^2 \ge \tfrac{1}{2}\}$ with conformal map $\Phi(z) = 2z^2 - 1$ onto the open right half-plane $\C_+$, we prove an elementary all-dimension degree-one Blaschke bound: for every Hilbert space $\Hilb$, every $A \in \Bop$ with numerical range $W(A) \subset \Omega_{\pi/4}$, and every $w \in \C_+$,
 \[
-\left\| \frac{(2A^2 - I) - w I}{(2A^2 - I) + \bar{w} I} \right\| \le \sqrt{1 + \frac{|w+1| - |w-1|}{2}} \le \sqrt{2}.
+\left\| \frac{(2A^2 - I) - w I}{(2A^2 - I) + \bar{w} I} \right\| \le \sqrt{1 + \frac{|w+1| - |w-1|}{2}} \le \sqrt{2},
 \]
-The proof uses elliptic coordinates $(T,S)$, two symmetric tangent half-planes of $\Omega_{\pi/4}$ determined by $\cos(2\theta) = (1+S)/(T+S)$, and an exact column-orthogonal weighted $2 \times 2$ factorization requiring only Hilbert-space Cauchy-Schwarz. Taking the scaling limit yields on the quarter-plane $S_{\pi/4}$ the sharp all-dimension degree-one bound $\|b_w^{S_{\pi/4}}(A)\| \le \sqrt{1+\cos(\arg w)} \le \sqrt{2}$, an exact parallelogram operator identity, universal quadratic operator positivity $(A^*)^2 A^2 + 3w(A^2 + (A^*)^2) + w^2 I \ge 0$, and an exact Paulsen semidefinite duality characterization of Crouzeix's Open Problem 16 ($C_{cb}(S_{\pi/4},d) \le \sqrt{2}$).
-Second, we resolve Crouzeix's Open Problem 13 at $\alpha = \pi/4$ and $d = 2$ completely, proving $C(\Omega_{\pi/4},2) = C_{cb}(\Omega_{\pi/4},2) = \sqrt{2} = C(S_{\pi/4},2)$ with strict non-attainment by any $2 \times 2$ matrix with $W(A) \subset \Omega_{\pi/4}$, contrasting with unique attainment at $J_2 = \bigl(\begin{smallmatrix} 1 & \sqrt{2} \\ 0 & 1 \end{smallmatrix}\bigr)$ on $S_{\pi/4}$; we also establish an exact all-$\alpha$ axis disk cancellation identity on $\Omega_\alpha$.
-Third, we give a self-contained proof of the $2 \times 2$ sector phase transition at $\alpha = \pi/4$, showing via an exact curvature sign-flip that real-eigenvalue pairs strictly dominate $J_2$ for $\alpha < \pi/4$ while conjugate pairs strictly dominate $J_2$ for $\alpha > \pi/4$.
-Fourth, we rigorously refute the crossing $\alpha_c = 2\pi/13 \approx 27.69^\circ$ reported in Section 8 of Crouzeix (2016), proving $C(S_\alpha, 4) > C(S_\alpha, 2)$ strictly at $\alpha = \pi/6 = 30^\circ$ (via an exact integer symmetric witness certified in $\Q(\sqrt{3},i)$ and Lean 4 giving $C(S_{\pi/6},4) > 1529/1000$ against a certified global upper bound $C(S_{\pi/6},2) < 301/200$) and at $\alpha = 2\pi/9 = 40^\circ$ (giving $C(S_{2\pi/9},4) > 14525/10000$ against $C(S_{2\pi/9},2) < 1448/1000$).
+with sharp uniform constant $\sqrt{2}$. The proof uses elliptic coordinates $(T,S)$, two symmetric tangent half-planes of $\Omega_{\pi/4}$ determined by $\cos(2\theta) = (1+S)/(T+S)$, and an exact column-orthogonal weighted $2 \times 2$ factorization requiring only Hilbert-space Cauchy-Schwarz. On the quarter-plane $S_{\pi/4}$, a direct two-ray decomposition yields the all-dimension degree-one bound $\|b_w^{S_{\pi/4}}(A)\| \le \sqrt{1+\cos(\arg w)} \le \sqrt{2}$ (with sharp uniform constant $\sqrt{2}$ attained at $\sqrt{w}\,J_2$ for all $w > 0$), an exact parallelogram operator identity, universal quadratic operator positivity $(A^*)^2 A^2 + 3w(A^2 + (A^*)^2) + w^2 I \ge 0$, and an exact Paulsen semidefinite duality characterization of the sufficient completely bounded condition $C_{cb}(S_{\pi/4},d) \le \sqrt{2}$ (which implies Crouzeix's scalar Open Problem 16, $C(S_{\pi/4}, d) \le \sqrt{2}$).
+Second, we resolve Crouzeix's Open Problem 13 at $\alpha = \pi/4$ and $d = 2$ completely, proving $C(\Omega_{\pi/4},2) = C_{cb}(\Omega_{\pi/4},2) = \sqrt{2} = C(S_{\pi/4},2)$ with strict non-attainment by any $2 \times 2$ matrix with $W(A) \subset \Omega_{\pi/4}$, contrasting with unique attainment at $J_2 = \bigl(\begin{smallmatrix} 1 & \sqrt{2} \\ 0 & 1 \end{smallmatrix}\bigr)$ on $S_{\pi/4}$; we also record an exact all-$\alpha$ axis disk cancellation identity on $\Omega_\alpha$.
+Third, we give a self-contained proof of the $2 \times 2$ formula $\psi_\Omega(A) = \psi_{cb,\Omega}(A)$ (including an explicit anti-diagonal similarity establishing complete boundedness on all convex domains) and of the $2 \times 2$ sector phase transition at $\alpha = \pi/4$, where real-eigenvalue pairs strictly beat $J(\alpha)$ for $\alpha < \pi/4$ and conjugate pairs strictly beat $J(\alpha)$ for $\alpha > \pi/4$.
+Fourth, while Crouzeix (2016, Section 8) reported a $4 \times 4$ continuation branch crossing $C(S_\alpha, 2)$ at $\alpha = 2\pi/13 \approx 27.69^\circ$, we prove that the strict global separation $C(S_\alpha, 4) > C(S_\alpha, 2)$ persists far beyond $2\pi/13$: at $\alpha = \pi/6 = 30^\circ$ ($C(S_{\pi/6},4) > 1529/1000 > 301/200 > C(S_{\pi/6},2)$, with an exact $\Q(\sqrt{3},i)$ witness and a Lean 4 kernel proof of the underlying $\Z[\sqrt{3},i]$ norm inequality against a certified FLINT-Arb global upper bound) and at $\alpha = 2\pi/9 = 40^\circ$ ($C(S_{2\pi/9},4) > 14525/10000 > 1448/1000 > C(S_{2\pi/9},2)$).
 Open Problem 16 for higher-degree rational functions in $d \ge 3$ and Open Problem 13 for $\alpha \neq \pi/4$ or $d \ge 3$ remain open.
 \end{abstract}
 
 \section{Introduction and Main Results}
 
-For a bounded linear operator $A \in \Bop$ on a complex Hilbert space $\Hilb$, the numerical range is the convex set $W(A) = \{\langle Ax, x \rangle : x \in \Hilb, \, \|x\| = 1\}$. Given a closed convex set $\Omega \subset \C$ with nonempty interior, the $d$-dimensional spectral constant and completely bounded spectral constant of $\Omega$ are
+For a bounded linear operator $A \in \Bop$ on a complex Hilbert space $\Hilb$, the numerical range is the convex set $W(A) = \{\langle Ax, x \rangle : x \in \Hilb, \, \|x\| = 1\}$. Given a closed convex set $\Omega \subset \C$ with nonempty interior ($\Omega \neq \C$), the $d$-dimensional spectral constant and completely bounded spectral constant of $\Omega$ are
 \[
 C(\Omega, d) := \sup_{\substack{A \in \C^{d \times d} \\ W(A) \subset \Omega}} \psi_\Omega(A), \qquad
 C_{cb}(\Omega, d) := \sup_{\substack{A \in \C^{d \times d} \\ W(A) \subset \Omega}} \psi_{cb,\Omega}(A),
 \]
-where $\psi_\Omega(A) := \sup \{ \|f(A)\| : f \in \mathcal{A}(\Omega), \, \|f\|_\Omega \le 1 \}$, $\mathcal{A}(\Omega)$ denotes the algebra of functions holomorphic in $\operatorname{int}(\Omega)$ and continuous on $\Omega$ (extended uniformly to matrix-valued functions for $\psi_{cb,\Omega}$), and $C(\Omega) := \sup_{d \ge 1} C(\Omega, d)$. By the Crouzeix-Palencia theorem~\cite{CrouzeixPalencia2017}, $C(\Omega) \le 1 + \sqrt{2}$ for every convex domain $\Omega$, while Crouzeix's conjecture~\cite{Crouzeix2004,Crouzeix2007} asserts $C(\Omega) \le 2$ (and $C_{cb}(\Omega) \le 2$). For $d = 2$, Paulsen~\cite{Paulsen1987} proved $C(\Omega, 2) = C_{cb}(\Omega, 2)$ for every convex domain $\Omega$.
+where $\psi_\Omega(A) := \sup \{ \|r(A)\| : r \text{ rational, bounded by } 1 \text{ on } \Omega \}$, $\psi_{cb,\Omega}(A)$ is the corresponding supremum over matrix-valued rational functions $R : \C \to \C^{m \times n}$ with $\|R(z)\| \le 1$ on $\Omega$, and $C(\Omega) := \sup_{d \ge 1} C(\Omega, d)$, $C_{cb}(\Omega) := \sup_{d \ge 1} C_{cb}(\Omega, d)$. By the Crouzeix-Palencia theorem~\cite{CrouzeixPalencia2017}, $C(\Omega) \le 1 + \sqrt{2}$ for every convex domain $\Omega$. Crouzeix's conjecture~\cite{Crouzeix2004,Crouzeix2007} asserts $C(\Omega) \le 2$; the completely bounded analogue $C_{cb}(\Omega) \le 2$ is a separate, strictly stronger conjecture. For $d = 2$, Paulsen~\cite{Paulsen1987} proved $C(\Omega, 2) = C_{cb}(\Omega, 2)$ (see also~\cite[Section 11]{Crouzeix2016}); in Section~\ref{sec:phase} we include a short self-contained proof valid for all bounded and unbounded convex domains.
 
 In~\cite{Crouzeix2016}, Crouzeix systematically investigated $C(\Omega, d)$ and $C_{cb}(\Omega, d)$ for model unbounded convex domains, notably the closed sectors
 \[
@@ -66,16 +66,16 @@ and the closed convex branches of hyperbolas with asymptote half-angle $\alpha$ 
 \[
 \Omega_\alpha := \left\{x + iy \in \C : x > 0, \; \frac{x^2}{\cos^2\alpha} - \frac{y^2}{\sin^2\alpha} \ge 1\right\}, \qquad \alpha \in \bigl(0, \tfrac{\pi}{2}\bigr).
 \]
-(Since $C(\Omega, d)$ is invariant under affine similarities $z \mapsto a z + b$ with $a \neq 0$, every convex hyperbola branch of opening angle $2\alpha$ has the same constants as $\Omega_\alpha$.) Three specific questions from~\cite{Crouzeix2016} motivate the present work:
+(Since $C(\Omega, d)$ is invariant under affine similarities $z \mapsto az + b$ with $a \neq 0$, every convex hyperbola branch of opening angle $2\alpha$ has the same constants as $\Omega_\alpha$.) Three specific passages in~\cite{Crouzeix2016} motivate the present work:
 \begin{enumerate}
-\item \textbf{Open Problem 13 (\cite[Section 11]{Crouzeix2016}):} When the boundary of $\Omega$ is a branch of a hyperbola with angle $2\alpha$, is the equality $C(\Omega_\alpha, d) = C(S_\alpha, d)$ valid?
-\item \textbf{Open Problem 16 (\cite[Sections 8 and 11]{Crouzeix2016}):} For the quarter-plane $S_{\pi/4}$, numerical experiments suggested $C(S_{\pi/4}, 4) = C(S_{\pi/4}, 2) = \sqrt{2}$; is $C(S_{\pi/4}, d) = \sqrt{2}$ true for $d = 4$ and for all $d$?
-\item \textbf{Section 8 sector continuation (\cite[Section 8, p.~436]{Crouzeix2016}):} Crouzeix reported following a $4 \times 4$ local-maximum branch converging to $C(S_0, 4) \approx 1.67234$ as $\alpha \to 0$ and stated that it crosses $C(S_\alpha, 2)$ at $\alpha = 2\pi/13 \approx 27.69^\circ$.
+\item \textbf{Open Problem 13 (\cite[Section 11]{Crouzeix2016}):} \emph{``In the case where the boundary of $\Omega$ is a branch of a hyperbola with angle $2\alpha$, is the equality $C(\Omega, d) = C(S_\alpha, d)$ valid?''}
+\item \textbf{Open Problem 16 (\cite[Sections 8 and 11]{Crouzeix2016}):} \emph{``Our numerical experiments suggest that for the quarter of plane $S_{\pi/4}$ it holds that $C(S_{\pi/4}, 4) = \sqrt{2}$. Is this true and is it true for all $d$?''}
+\item \textbf{Section 8 sector continuation (\cite[Section 8]{Crouzeix2016}):} Reporting on numerical continuation for $4 \times 4$ matrices on $S_\alpha$, Crouzeix wrote verbatim: \emph{``Using a continuation method, I have succeeded to follow a local maximum of $\|f(A)\|$ converging to $1.587\ldots$ (i.e., $C(S_\alpha, 2)$) and another converging to $1.672$ as $\alpha \to 0$. The values are crossing for $\alpha = 2\pi/13$.''}
 \end{enumerate}
 
-In this paper we resolve Open Problem 13 completely at $\alpha = \pi/4, d = 2$, prove the sharp all-dimension degree-one Blaschke bounds for both $\Omega_{\pi/4}$ and $S_{\pi/4}$ together with an exact semidefinite duality reformulation of Open Problem 16, establish the exact $2 \times 2$ sector phase transition at $\alpha = \pi/4$, and rigorously refute the $\alpha = 2\pi/13$ crossing claim by certifying $C(S_\alpha, 4) > C(S_\alpha, 2)$ at $\alpha = \pi/6 = 30^\circ$ and $\alpha = 2\pi/9 = 40^\circ$.
+In this paper we resolve Open Problem 13 completely at $\alpha = \pi/4, d = 2$, prove all-dimension degree-one Blaschke bounds with sharp uniform constant $\sqrt{2}$ for both $\Omega_{\pi/4}$ and $S_{\pi/4}$ together with an exact semidefinite duality characterization of the completely bounded strengthening $C_{cb}(S_{\pi/4}, d) \le \sqrt{2}$ of Open Problem 16, give a self-contained proof of the $2 \times 2$ sector phase transition at $\alpha = \pi/4$, and certify that the strict global separation $C(S_\alpha, 4) > C(S_\alpha, 2)$ persists well beyond $\alpha = 2\pi/13$ (specifically at $\alpha = \pi/6 = 30^\circ$ and $\alpha = 2\pi/9 = 40^\circ$, showing that the crossing branch in~\cite[Section 8]{Crouzeix2016} is not the global $4 \times 4$ maximizer for $\alpha > 2\pi/13$).
 
-\subsection{Statement of Main Theorems}
+\subsection{Statement of Main Results}
 
 Denote the open right half-plane by $\C_+ := \{w \in \C : \RePart w > 0\}$. For $\Omega_{\pi/4} = \{x+iy : x > 0, \; x^2 - y^2 \ge \tfrac{1}{2}\}$, the quadratic polynomial $\Phi(z) = 2z^2 - 1$ maps $\operatorname{int}(\Omega_{\pi/4})$ conformally onto $\C_+$, so the degree-one Blaschke factors on $\Omega_{\pi/4}$ are
 \[
@@ -95,23 +95,23 @@ Let $\Hilb$ be any complex Hilbert space (finite or infinite dimensional) and le
 \label{eq:hyp_bound}
 \big\|b_w^{\Omega_{\pi/4}}(A)\big\| \le \sqrt{1 + \frac{|w+1| - |w-1|}{2}} \le \sqrt{2}.
 \end{equation}
-In particular, $\|b_w^{\Omega_{\pi/4}}(A)\| < \sqrt{2}$ strictly whenever $w \in \C_+ \setminus [1, \infty)$.
-\item[(b)] \emph{(Quarter-plane $S_{\pi/4}$ and Open Problem 16.)} If $W(A) \subset S_{\pi/4}$, then for every $w \in \C_+$, the operator $A^2 + \bar{w}I$ is boundedly invertible and
+The uniform constant $\sqrt{2}$ is sharp (approached as $w \to +\infty$ in Theorem~\ref{thm:hyperbola}), and $\|b_w^{\Omega_{\pi/4}}(A)\| < \sqrt{2}$ strictly whenever $w \in \C_+ \setminus [1, \infty)$.
+\item[(b)] \emph{(Quarter-plane $S_{\pi/4}$ and completely bounded SDP duality.)} If $W(A) \subset S_{\pi/4}$, then for every $w \in \C_+$, the operator $A^2 + \bar{w}I$ is boundedly invertible and
 \begin{equation}
 \label{eq:qp_bound}
 \big\|b_w^{S_{\pi/4}}(A)\big\| \le \sqrt{1 + \cos(\arg w)} \le \sqrt{2},
 \end{equation}
-with exact equality $\|b_w^{S_{\pi/4}}(\sqrt{w}\,J_2)\| = \sqrt{2}$ for every $w > 0$ at $J_2 = \bigl(\begin{smallmatrix} 1 & \sqrt{2} \\ 0 & 1 \end{smallmatrix}\bigr)$. Moreover, for every $w > 0$, the supporting half-plane contractions $U_\pm := U_\pm(w) = (A - \sqrt{w}\,I)(A \pm i\sqrt{w}\,I)^{-1}$ satisfy the exact parallelogram operator identity
+with sharp uniform constant $\sqrt{2}$ attained at $\|b_w^{S_{\pi/4}}(\sqrt{w}\,J_2)\| = \sqrt{2}$ for every $w > 0$, where $J_2 = \bigl(\begin{smallmatrix} 1 & \sqrt{2} \\ 0 & 1 \end{smallmatrix}\bigr)$. Moreover, for every $w > 0$, the supporting half-plane contractions $V_\pm := V_\pm(w) = (A - \sqrt{w}\,I)(A \pm i\sqrt{w}\,I)^{-1}$ satisfy the exact parallelogram operator identity
 \begin{equation}
 \label{eq:parallelogram}
-b_w^{S_{\pi/4}}(A)^* b_w^{S_{\pi/4}}(A) + (U_+ U_-)^* (U_+ U_-) = U_+^* U_+ + U_-^* U_- \le 2I,
+b_w^{S_{\pi/4}}(A)^* b_w^{S_{\pi/4}}(A) + (V_+ V_-)^* (V_+ V_-) = V_+^* V_+ + V_-^* V_- \le 2I,
 \end{equation}
 and the universal quadratic operator positivity
 \begin{equation}
 \label{eq:quad_pos}
 (A^*)^2 A^2 + 3w\big(A^2 + (A^*)^2\big) + w^2 I \ge 0,
 \end{equation}
-equivalently $\|A^2 v\|\|v\| + 3\RePart\langle A^2 v, v \rangle \ge 0$ for all $v \in \Hilb$. Finally, for every finite dimension $d \ge 2$, the completely bounded version of Crouzeix's Open Problem 16 holds if and only if
+equivalently $\|A^2 v\|\|v\| + 3\RePart\langle A^2 v, v \rangle \ge 0$ for all $v \in \Hilb$. Finally, for every finite dimension $d \ge 2$, the completely bounded inequality $C_{cb}(S_{\pi/4}, d) \le \sqrt{2}$ (which implies Crouzeix's scalar Open Problem 16, $C(S_{\pi/4}, d) \le \sqrt{2}$) holds if and only if
 \begin{equation}
 \label{eq:sdp_dual}
 \begin{aligned}
@@ -119,33 +119,35 @@ C_{cb}(S_{\pi/4}, d) \le \sqrt{2} \iff{} &\forall A \in \C^{d \times d} \text{ w
 &\|A^2 X + X (A^*)^2\|_1 + 3\Tr\big((A^2 + (A^*)^2) X\big) \ge 0,
 \end{aligned}
 \end{equation}
-where $\|\cdot\|_1$ is the trace norm; thus~\eqref{eq:quad_pos} resolves the rank-one dual cone of~\eqref{eq:sdp_dual} in all dimensions.
+where $\|\cdot\|_1$ is the trace norm; thus~\eqref{eq:quad_pos} settles the rank-one cone of~\eqref{eq:sdp_dual} in all dimensions.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Open Problem 13 at $\alpha = \pi/4, d = 2$ and all-$\alpha$ axis cancellation]
+\begin{theorem}[Resolution of Open Problem 13 at $\alpha = \pi/4, d = 2$]
 \label{thm:hyperbola}
-\begin{enumerate}
-\item[(a)] For the rectangular hyperbola branch $\Omega_{\pi/4}$,
+For the rectangular hyperbola branch $\Omega_{\pi/4}$,
 \[
 C(\Omega_{\pi/4}, 2) = C_{cb}(\Omega_{\pi/4}, 2) = \sqrt{2} = C(S_{\pi/4}, 2).
 \]
 Furthermore, the supremum $\sqrt{2}$ is \emph{strictly unattained} on $\Omega_{\pi/4}$: for every $A \in \C^{2 \times 2}$ with $W(A) \subset \Omega_{\pi/4}$, we have $\psi_{\Omega_{\pi/4}}(A) < \sqrt{2}$, while the family $A_x = \bigl(\begin{smallmatrix} x & \sqrt{2(x^2-1)} \\ 0 & x \end{smallmatrix}\bigr)$ ($x \ge \sqrt{2}$) satisfies $W(A_x) \subset \Omega_{\pi/4}$ and $\psi_{\Omega_{\pi/4}}(A_x) = \sqrt{2}\sqrt{x^4 - x^2}/(x^2 - \tfrac{1}{2}) \to \sqrt{2}$ as $x \to \infty$. By contrast, on $S_{\pi/4}$, $\psi_{S_{\pi/4}}(A) = \sqrt{2}$ is attained uniquely (up to positive scalar multiplication and unitary similarity) by $J_2 = \bigl(\begin{smallmatrix} 1 & \sqrt{2} \\ 0 & 1 \end{smallmatrix}\bigr)$.
-\item[(b)] For every $\alpha \in (0, \pi/2)$, the map $\Phi_\alpha(z) := \cosh\bigl(\frac{\pi}{2\alpha} \operatorname{arccosh}(z)\bigr)$ maps $\operatorname{int}(\Omega_\alpha)$ conformally onto $\C_+$. For every $x \ge \sec\alpha$ on the real symmetry axis, the Euclidean boundary distance $\delta_{\Omega_\alpha}(x) = \dist(x, \partial\Omega_\alpha) = \sin\alpha\sqrt{x^2 - 1}$ and the Poincar\'e density $\rho_{\Omega_\alpha}(x) = \Phi_\alpha'(x)/(2\Phi_\alpha(x))$ cancel $\sqrt{x^2-1}$ identically:
+\end{theorem}
+
+\begin{proposition}[All-$\alpha$ conformal map and axis disk cancellation on $\Omega_\alpha$]
+\label{prop:axis_cancel}
+For every $\alpha \in (0, \pi/2)$, the function $\Phi_\alpha(z) := \cosh\bigl(\frac{\pi}{2\alpha} \operatorname{arccosh}(z)\bigr)$ maps $\operatorname{int}(\Omega_\alpha)$ conformally onto $\C_+$. For every $x \ge \sec\alpha$ on the real symmetry axis, the Euclidean boundary distance $\delta_{\Omega_\alpha}(x) = \dist(x, \partial\Omega_\alpha) = \sin\alpha\sqrt{x^2 - 1}$ and the Poincar\'e density $\rho_{\Omega_\alpha}(x) = \Phi_\alpha'(x)/(2\Phi_\alpha(x))$ cancel $\sqrt{x^2-1}$ identically:
 \[
 2\delta_{\Omega_\alpha}(x)\rho_{\Omega_\alpha}(x) = \frac{\pi \sin\alpha}{2\alpha} \tanh\!\left(\frac{\pi}{2\alpha} \operatorname{arccosh}(x)\right) < \frac{\pi \sin\alpha}{2\alpha}.
 \]
-\end{enumerate}
-\end{theorem}
+\end{proposition}
 
-\begin{theorem}[$2 \times 2$ sector phase transition at $\alpha = \pi/4$]
+\begin{theorem}[$2 \times 2$ spectral formula and sector phase transition at $\alpha = \pi/4$]
 \label{thm:phase}
-For any convex domain $\Omega$ and any non-normal $A \in \C^{2 \times 2}$ with eigenvalues $z_1, z_2 \in \operatorname{int}(\Omega)$ and Schur off-diagonal modulus $c > 0$,
+For any convex domain $\Omega \neq \C$ (bounded or unbounded) with conformal map $\Phi : \operatorname{int}(\Omega) \to \C_+$, and any non-normal $A \in \C^{2 \times 2}$ with eigenvalues $z_1, z_2 \in \operatorname{int}(\Omega)$ and Schur off-diagonal modulus $c > 0$,
 \begin{equation}
 \label{eq:2x2_formula}
 \psi_\Omega(A) = \psi_{cb,\Omega}(A) = \max\!\left(1, \; \bigl(r + \sqrt{1+r^2}\bigr)\tanh\!\left(\frac{\rho_\Omega(z_1, z_2)}{2}\right)\right), \qquad r = \frac{c}{|z_2 - z_1|},
 \end{equation}
-where $\rho_\Omega$ is the hyperbolic distance on $\operatorname{int}(\Omega)$ (taking the continuous limit $c\,\rho_\Omega(z)$ when $z_1 = z_2 = z$). On the sector $S_\alpha$, the Jordan-block value $J(\alpha) := \psi_{S_\alpha}\bigl(\begin{smallmatrix} 1 & 2\sin\alpha \\ 0 & 1 \end{smallmatrix}\bigr) = \frac{\pi\sin\alpha}{2\alpha}$ undergoes an exact second-order curvature sign-flip at $\alpha = \pi/4$: along the real-eigenvalue curve $z_1 = 1, z_2 = e^x$ ($x > 0$) and the conjugate curve $z_{1,2} = e^{\pm i\theta}$ ($0 < \theta < \alpha$),
+where $\tanh(\rho_\Omega(z_1, z_2)) = \bigl|\frac{\Phi(z_2)-\Phi(z_1)}{\Phi(z_2)+\overline{\Phi(z_1)}}\bigr|$ defines the hyperbolic distance on $\operatorname{int}(\Omega)$ (with continuous limit $\max(1, c\,\rho_\Omega(z))$ when $z_1 = z_2 = z$, where $\rho_\Omega(z) = |\Phi'(z)|/(2\RePart\Phi(z))$). On the sector $S_\alpha$, the Jordan-block value $J(\alpha) := \psi_{S_\alpha}\bigl(\begin{smallmatrix} 1 & 2\sin\alpha \\ 0 & 1 \end{smallmatrix}\bigr) = \frac{\pi\sin\alpha}{2\alpha}$ undergoes an exact second-order curvature sign-flip at $\alpha = \pi/4$: along the real-eigenvalue curve $z_1 = 1, z_2 = e^x$ ($x > 0$) and the conjugate curve $z_{1,2} = e^{\pm i\theta}$ ($0 < \theta < \alpha$),
 \[
 F_{\mathrm{real}}(x; \alpha) = J(\alpha) + c_2^{\mathrm{real}}(\alpha)\,x^2 + O(x^4), \qquad
 F_{\mathrm{conj}}(\theta; \alpha) = J(\alpha) + c_2^{\mathrm{conj}}(\alpha)\,\theta^2 + O(\theta^4),
@@ -157,14 +159,14 @@ c_2^{\mathrm{real}}(\alpha) = \frac{\pi}{384\,\alpha^3\sin\alpha}\Bigl(12\alpha^
 Consequently:
 \begin{itemize}
 \item for every $\alpha \in (0, \pi/4)$, $c_2^{\mathrm{real}}(\alpha) > 0 > c_2^{\mathrm{conj}}(\alpha)$, so real-eigenvalue matrices strictly beat $J(\alpha)$ and $C(S_\alpha, 2) > J(\alpha)$;
-\item at $\alpha = \pi/4$, $c_2^{\mathrm{real}}(\pi/4) = c_2^{\mathrm{conj}}(\pi/4) = 0$ and $C(S_{\pi/4}, 2) = \sqrt{2} = J(\pi/4)$;
+\item at $\alpha = \pi/4$, $c_2^{\mathrm{real}}(\pi/4) = c_2^{\mathrm{conj}}(\pi/4) = 0$ (matching the global equality $C(S_{\pi/4}, 2) = \sqrt{2} = J(\pi/4)$ established in Theorem~\ref{thm:hyperbola});
 \item for every $\alpha \in (\pi/4, \pi/2)$, $c_2^{\mathrm{conj}}(\alpha) > 0 > c_2^{\mathrm{real}}(\alpha)$, so conjugate-eigenvalue matrices strictly beat $J(\alpha)$ and $C(S_\alpha, 2) > J(\alpha)$.
 \end{itemize}
 \end{theorem}
 
-\begin{theorem}[Refutation of the $\alpha_c = 2\pi/13$ crossing claim via certified $4 \times 4$ witnesses]
+\begin{theorem}[Strict $4 \times 4$ sector separation $C(S_\alpha, 4) > C(S_\alpha, 2)$ beyond $2\pi/13$]
 \label{thm:sector4x4}
-Contrary to the crossing at $\alpha = 2\pi/13 \approx 27.69^\circ$ reported in~\cite[Section 8, p.~436]{Crouzeix2016}, the strict separation $C(S_\alpha, 4) > C(S_\alpha, 2)$ persists strictly beyond $2\pi/13$:
+Although the $4 \times 4$ local-maximum continuation branch followed in~\cite[Section 8]{Crouzeix2016} crossed $C(S_\alpha, 2)$ at $\alpha = 2\pi/13 \approx 27.69^\circ$, the strict global separation $C(S_\alpha, 4) > C(S_\alpha, 2)$ persists strictly beyond $2\pi/13$:
 \begin{enumerate}
 \item[(a)] \emph{At $\alpha = \pi/6 = 30^\circ$ ($s = \pi/(2\alpha) = 3$):} Let $B_1 = \bigl(\begin{smallmatrix} D_1 & E_1 \\ E_1 & D_1 \end{smallmatrix}\bigr)$ with $D_1 = \diag(3, 0)$ and $E_1 = \bigl(\begin{smallmatrix} -7 & -2 \\ -2 & -4 \end{smallmatrix}\bigr)$, set $A_1 = B_1 \diag(e^{i\pi/6}, e^{i\pi/6}, e^{-i\pi/6}, e^{-i\pi/6}) B_1$, and define the degree-three Blaschke product
 \[
@@ -186,7 +188,7 @@ C(S_{2\pi/9}, 4) \ge \frac{\|f_2(A_2) v_2\|_2}{\|v_2\|_2} > \frac{14525}{10000} 
 \end{theorem}
 
 \begin{remark}[Scope and remaining open problems]
-Theorem~\ref{thm:blaschke}(a) holds for all dimensions and all degree-one Blaschke factors on $\Omega_{\pi/4}$, which suffices to resolve Open Problem 13 at $\alpha = \pi/4, d = 2$ (Theorem~\ref{thm:hyperbola}(a)). Extending $C(\Omega_\alpha, d) = C(S_\alpha, d)$ to $\alpha \neq \pi/4$ or $d \ge 3$, and deciding whether $C(S_{\pi/4}, d) = \sqrt{2}$ for higher-degree Blaschke products in $d \ge 3$ (Open Problem 16), remain open. In Section~\ref{sec:sector4x4}, we also report numerical continuation evidence suggesting that $C(S_\alpha, 4) > C(S_\alpha, 2)$ persists up to $44.5^\circ$ and pinches to $\sqrt{2}$ at $\alpha = 45^\circ$, consistent with Open Problem 16.
+Theorem~\ref{thm:blaschke}(a) holds in all dimensions for all degree-one Blaschke factors on $\Omega_{\pi/4}$, which suffices to resolve Open Problem 13 at $\alpha = \pi/4, d = 2$ (Theorem~\ref{thm:hyperbola}). Extending $C(\Omega_\alpha, d) = C(S_\alpha, d)$ to $\alpha \neq \pi/4$ or $d \ge 3$, and deciding whether $C(S_{\pi/4}, d) = \sqrt{2}$ (or $C_{cb}(S_{\pi/4}, d) = \sqrt{2}$) for higher-degree rational functions in $d \ge 3$ (Open Problem 16), remain open. Per-$w$ sharpness of $\sqrt{1 + \tfrac{1}{2}(|w+1|-|w-1|)}$ on $\Omega_{\pi/4}$ and of $\sqrt{1+\cos(\arg w)}$ on $S_{\pi/4}$ for $\arg w \neq 0$ is not claimed here.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:blaschke}: Elliptic Contraction Factorization}
@@ -196,23 +198,23 @@ We first record the elementary half-plane Cayley lemma valid on every Hilbert sp
 
 \begin{lemma}[Supporting half-plane Cayley contraction]
 \label{lem:cayley}
-Let $H_{\theta, s} := \{z \in \C : \RePart(e^{-i\theta} z) \ge s\}$ ($\theta \in \R, s \in \R$) be a closed half-plane, let $p \in \C$ lie strictly outside $H_{\theta, s}$ with signed distance $d := s - \RePart(e^{-i\theta} p) > 0$, and let $\tilde{p} := 2 s e^{i\theta} - e^{2i\theta} \bar{p}$ be the reflection of $p$ across $\partial H_{\theta, s}$, so that $p - \tilde{p} = -2 d e^{i\theta}$. If $A \in \Bop$ satisfies $W(A) \subset H_{\theta, s}$, then $A - pI$ is boundedly invertible with $\|(A - pI)^{-1}\| \le d^{-1}$ and the Cayley operator
+Let $H_{\theta, \sigma_0} := \{z \in \C : \RePart(e^{-i\theta} z) \ge \sigma_0\}$ ($\theta, \sigma_0 \in \R$) be a closed half-plane, let $\mu \in \C$ lie strictly outside $H_{\theta, \sigma_0}$ with signed distance $d := \sigma_0 - \RePart(e^{-i\theta} \mu) > 0$, and let $\tilde{\mu} := 2 \sigma_0 e^{i\theta} - e^{2i\theta} \bar{\mu}$ be the reflection of $\mu$ across $\partial H_{\theta, \sigma_0}$, so that $\mu - \tilde{\mu} = -2 d e^{i\theta}$. If $A \in \Bop$ satisfies $W(A) \subset H_{\theta, \sigma_0}$, then $A - \mu I$ is boundedly invertible with $\|(A - \mu I)^{-1}\| \le d^{-1}$ and the Cayley operator
 \[
-U := (A - \tilde{p} I)(A - pI)^{-1} = I + (p - \tilde{p})(A - pI)^{-1}
+U := (A - \tilde{\mu} I)(A - \mu I)^{-1} = I + (\mu - \tilde{\mu})(A - \mu I)^{-1}
 \]
 satisfies the exact identity
 \begin{equation}
 \label{eq:cayley_defect}
-I - U^* U = 4d\,(A - pI)^{-*} \bigl(\RePart(e^{-i\theta} A) - sI\bigr) (A - pI)^{-1} \ge 0,
+I - U^* U = 4d\,(A - \mu I)^{-*} \bigl(\RePart(e^{-i\theta} A) - \sigma_0 I\bigr) (A - \mu I)^{-1} \ge 0,
 \end{equation}
 and hence $\|U\| \le 1$.
 \end{lemma}
 
 \begin{proof}
-Because $W(A) \subset H_{\theta, s}$, the self-adjoint operator $L := \RePart(e^{-i\theta} A) - sI$ is positive semidefinite. Thus $\RePart(e^{-i\theta}(A - pI)) = L + dI \ge dI > 0$, which implies by the Lax-Milgram / numerical-range resolvent bound that $A - pI$ is boundedly invertible with $\|(A - pI)^{-1}\| \le d^{-1}$. For any $x \in \Hilb$, set $v := (A - pI)^{-1} x$ and write $A - \tilde{p} I = (A - pI) + (p - \tilde{p})I = (A - pI) - 2 d e^{i\theta} I$. Expanding the squared norms gives
+Because $W(A) \subset H_{\theta, \sigma_0}$, the self-adjoint operator $L := \RePart(e^{-i\theta} A) - \sigma_0 I$ is positive semidefinite. Thus $\RePart(e^{-i\theta}(A - \mu I)) = L + dI \ge dI > 0$, so both $A - \mu I$ and $(A - \mu I)^*$ are bounded below by $d$; hence $A - \mu I$ is boundedly invertible with $\|(A - \mu I)^{-1}\| \le d^{-1}$. For any $x \in \Hilb$, set $v := (A - \mu I)^{-1} x$ and write $A - \tilde{\mu} I = (A - \mu I) - 2 d e^{i\theta} I$. Expanding the squared norms gives
 \begin{align*}
-\|x\|^2 - \|Ux\|^2 &= \|(A - pI)v\|^2 - \|(A - pI)v - 2 d e^{i\theta} v\|^2 \\
-&= 4d\,\RePart\langle e^{-i\theta}(A - pI) v, v \rangle - 4 d^2 \|v\|^2 \\
+\|x\|^2 - \|Ux\|^2 &= \|(A - \mu I)v\|^2 - \|(A - \mu I)v - 2 d e^{i\theta} v\|^2 \\
+&= 4d\,\RePart\langle e^{-i\theta}(A - \mu I) v, v \rangle - 4 d^2 \|v\|^2 \\
 &= 4d\,\langle (L + dI) v, v \rangle - 4 d^2 \|v\|^2 = 4d\,\langle L v, v \rangle \ge 0,
 \end{align*}
 establishing~\eqref{eq:cayley_defect} and $\|U\| \le 1$.
@@ -222,23 +224,23 @@ establishing~\eqref{eq:cayley_defect} and $\|U\| \le 1$.
 
 For any $\theta \in (-\pi/4, \pi/4)$, the supporting half-plane of $\Omega_{\pi/4} = \{x+iy : x > 0, \; x^2 - y^2 \ge \tfrac{1}{2}\}$ with inward normal $e^{i\theta}$ is
 \[
-H_\theta := \left\{z \in \C : \RePart(e^{-i\theta} z) \ge s(\theta)\right\}, \qquad s(\theta) := \sqrt{\frac{\cos(2\theta)}{2}}.
+H_\theta := \left\{z \in \C : \RePart(e^{-i\theta} z) \ge \sigma(\theta)\right\}, \qquad \sigma(\theta) := \sqrt{\frac{\cos(2\theta)}{2}}.
 \]
 Indeed, for any $z = x+iy \in \Omega_{\pi/4}$ write $\xi = x+y > 0$ and $\eta = x-y > 0$, so $\xi\eta \ge \tfrac{1}{2}$ and
 \[
 \RePart(e^{-i\theta} z) = \frac{\cos\theta + \sin\theta}{2}\,\xi + \frac{\cos\theta - \sin\theta}{2}\,\eta
-\ge 2\sqrt{\frac{\cos^2\theta - \sin^2\theta}{4}\,\xi\eta} \ge \sqrt{\frac{\cos(2\theta)}{2}} = s(\theta).
+\ge 2\sqrt{\frac{\cos^2\theta - \sin^2\theta}{4}\,\xi\eta} \ge \sqrt{\frac{\cos(2\theta)}{2}} = \sigma(\theta).
 \]
 
-Now let $A \in \Bop$ satisfy $W(A) \subset \Omega_{\pi/4}$ and let $w = t + is \in \C_+$ ($t > 0, s \in \R$). First note that if $s < 0$, then $W(A^*) = \overline{W(A)} \subset \Omega_{\pi/4}$ and
+Now let $A \in \Bop$ satisfy $W(A) \subset \Omega_{\pi/4}$ and let $w = t_0 + i y_0 \in \C_+$ ($t_0 > 0, y_0 \in \R$). First note that if $y_0 < 0$, then $W(A^*) = \overline{W(A)} \subset \Omega_{\pi/4}$ and
 \begin{align*}
 b_w^{\Omega_{\pi/4}}(A)^* &= \big((2A^2 - I) + \bar{w}I\big)^{-*} \big((2A^2 - I) - wI\big)^* \\
 &= \big((2(A^*)^2 - I) - \bar{w}I\big)\big((2(A^*)^2 - I) + wI\big)^{-1} = b_{\bar{w}}^{\Omega_{\pi/4}}(A^*),
 \end{align*}
-so $\|b_w^{\Omega_{\pi/4}}(A)\| = \|b_{\bar{w}}^{\Omega_{\pi/4}}(A^*)\|$, while $|w \pm 1| = |\bar{w} \pm 1|$. Hence we may assume without loss of generality that $s = \ImPart w \ge 0$.
+so $\|b_w^{\Omega_{\pi/4}}(A)\| = \|b_{\bar{w}}^{\Omega_{\pi/4}}(A^*)\|$, while $|w \pm 1| = |\bar{w} \pm 1|$. Hence we may assume without loss of generality that $y_0 = \ImPart w \ge 0$.
 
 \paragraph{Case 1: The vertex point $w = 1$.}
-At $w = 1$, we have $b_1^{\Omega_{\pi/4}}(z) = (2z^2 - 2)/(2z^2) = 1 - z^{-2}$. Since $\Omega_{\pi/4} \subset H_0 = \{\RePart z \ge 1/\sqrt{2}\}$, Lemma~\ref{lem:cayley} applied to $H_0$ with pole $p = 0$ ($d = 1/\sqrt{2}$, $\tilde{p} = \sqrt{2}$) shows that $A$ is invertible and $C := (A - \sqrt{2}I)A^{-1} = I - \sqrt{2} A^{-1}$ satisfies $\|C\| \le 1$. Because $A^{-1} = (I - C)/\sqrt{2}$, we obtain the exact Hadamard factorization
+At $w = 1$, we have $b_1^{\Omega_{\pi/4}}(z) = (2z^2 - 2)/(2z^2) = 1 - z^{-2}$. Since $\Omega_{\pi/4} \subset H_0 = \{\RePart z \ge 1/\sqrt{2}\}$, Lemma~\ref{lem:cayley} applied to $H_0$ with pole $\mu = 0$ ($d = 1/\sqrt{2}$, $\tilde{\mu} = \sqrt{2}$) shows that $A$ is invertible and $C := (A - \sqrt{2}I)A^{-1} = I - \sqrt{2} A^{-1}$ satisfies $\|C\| \le 1$. Because $A^{-1} = (I - C)/\sqrt{2}$, we obtain the exact unitary $2 \times 2$ factorization via the Hadamard matrix $M(1)$:
 \begin{align*}
 b_1^{\Omega_{\pi/4}}(A) &= I - \frac{1}{2}(I - C)^2 = \frac{1}{2}I + C - \frac{1}{2} C^2 \\
 &= \frac{1}{\sqrt{2}} \begin{pmatrix} I & C \end{pmatrix} \big(M(1) \otimes I\big) \begin{pmatrix} I \\ C \end{pmatrix},
@@ -251,7 +253,7 @@ Introduce the elliptic coordinates
 \[
 T := \frac{|w+1| + |w-1|}{2} \ge 1, \qquad S := \frac{|w+1| - |w-1|}{2} \in (0, 1].
 \]
-Note that $T + S = |w+1|$, $T - S = |w-1| > 0$, $TS = \frac{1}{4}(|w+1|^2 - |w-1|^2) = t$, and $(T^2 - 1)(1 - S^2) = s^2$, so
+Note that $T + S = |w+1|$, $T - S = |w-1| > 0$, $TS = \frac{1}{4}(|w+1|^2 - |w-1|^2) = t_0$, and $(T^2 - 1)(1 - S^2) = y_0^2$, so
 \[
 w = TS + i\sqrt{(T^2 - 1)(1 - S^2)}, \qquad \frac{1 - \bar{w}}{2} = \frac{1 - TS + i\sqrt{(T^2-1)(1-S^2)}}{2}.
 \]
@@ -272,12 +274,12 @@ b_w^{\Omega_{\pi/4}}(z) = \frac{z^2 - \frac{1+w}{2}}{z^2 - p_1^2} = 1 - \frac{TS
 Now select the unique angle $\theta \in [0, \pi/4)$ defined by
 \[
 \cos(2\theta) := \frac{1 + S}{T + S} \in (0, 1],
-\qquad \cos\theta = \frac{F}{\sqrt{2}\,E}, \qquad \sin\theta = \frac{v}{\sqrt{2}\,E}, \qquad s(\theta) = \frac{p}{\sqrt{2}\,E}.
+\qquad \cos\theta = \frac{F}{\sqrt{2}\,E}, \qquad \sin\theta = \frac{v}{\sqrt{2}\,E}, \qquad \sigma(\theta) = \frac{p}{\sqrt{2}\,E}.
 \]
 We associate the supporting half-plane $H_{-\theta}$ to $p_1$ and $H_{+\theta}$ to $p_2$. Their signed separation distances are
 \begin{align*}
-d_1 &:= s(\theta) - \RePart(e^{i\theta} p_1) = s(\theta) - a\cos\theta + b\sin\theta = \frac{2p - uqF + v^2 p}{2\sqrt{2}\,E} = \frac{u(up - qF)}{2\sqrt{2}\,E}, \\
-d_2 &:= s(\theta) - \RePart(e^{-i\theta} p_2) = s(\theta) + a\cos\theta + b\sin\theta = \frac{2p + uqF + v^2 p}{2\sqrt{2}\,E} = \frac{u(up + qF)}{2\sqrt{2}\,E},
+d_1 &:= \sigma(\theta) - \RePart(e^{i\theta} p_1) = \sigma(\theta) - a\cos\theta + b\sin\theta = \frac{2p - uqF + v^2 p}{2\sqrt{2}\,E} = \frac{u(up - qF)}{2\sqrt{2}\,E}, \\
+d_2 &:= \sigma(\theta) - \RePart(e^{-i\theta} p_2) = \sigma(\theta) + a\cos\theta + b\sin\theta = \frac{2p + uqF + v^2 p}{2\sqrt{2}\,E} = \frac{u(up + qF)}{2\sqrt{2}\,E},
 \end{align*}
 using $2 + v^2 = T + 1 = u^2$. By the elementary identity
 \begin{equation}
@@ -317,7 +319,7 @@ H_1 &= (-S^2 T + S^2 + 2ST + T^2 + T) + T\,Fpq u - i\bigl(S(T+1)Fv + S\,pq\,uv\b
 H_2 &= (-S^2 T + S^2 + 2ST + T^2 + T) - T\,Fpq u + i\bigl(S(T+1)Fv - S\,pq\,uv\bigr), \\
 H_3 &= -2S(T + S).
 \end{align*}
-Set $Q := T(T+1) + S(T-1) > 0$. Direct polynomial expansion modulo $u^2 = T+1$, $v^2 = T-1$, $p^2 = 1+S$, $q^2 = 1-S$, $F^2 = T+2S+1$ (verified in Lean 4; see Section~\ref{sec:verification}) yields five exact identities:
+Set $Q := T(T+1) + S(T-1) > 0$. Direct polynomial expansion modulo $u^2 = T+1$, $v^2 = T-1$, $p^2 = 1+S$, $q^2 = 1-S$, $F^2 = T+2S+1$ (formally verified in Lean 4; see Section~\ref{sec:verification}) yields five exact identities:
 \begin{align}
 \ImPart\big((H_0 \bar{H}_1)\overline{(H_2 \bar{H}_3)}\big) &= 0, \label{eq:orth_im} \\
 \RePart\big((H_0 \bar{H}_1)\overline{(H_2 \bar{H}_3)}\big) &= -8 S^3 (T+S)^4 Q < 0, \label{eq:orth_re} \\
@@ -365,68 +367,75 @@ Multiplying these two expressions cancels $Q$ and $4(T+S)^2(T+1)^2$ identically,
 
 \subsection{Proof of Theorem~\ref{thm:blaschke}(b): Quarter-plane \texorpdfstring{$S_{\pi/4}$}{S\_(pi/4)} and SDP duality}
 
-Let $A \in \Bop$ satisfy $W(A) \subset S_{\pi/4}$ and let $w = r e^{i\phi} \in \C_+$ ($r > 0, \phi \in (-\pi/2, \pi/2)$). Write $\sqrt{w} := \sqrt{r}\,e^{i\phi/2}$ and $\sqrt{\bar{w}} := \sqrt{r}\,e^{-i\phi/2}$. The two boundary rays of $S_{\pi/4}$ define the supporting half-planes $\Pi_\pm := \{z \in \C : \RePart(e^{\mp i\pi/4} z) \ge 0\}$. Observe that the pole $-i\sqrt{\bar{w}}$ has argument $-\pi/2 - \phi/2 \in (-3\pi/4, -\pi/4)$, so $\RePart(e^{-i\pi/4}(-i\sqrt{\bar{w}})) = -\sqrt{r}\cos(\pi/4 - \phi/2) < 0$, and its reflection across $\partial\Pi_+$ is $\sqrt{w}$; symmetrically, $+i\sqrt{\bar{w}}$ lies strictly outside $\Pi_-$ with reflection $\sqrt{w}$. By Lemma~\ref{lem:cayley}, $A \pm i\sqrt{\bar{w}}\,I$ are boundedly invertible (hence $A^2 + \bar{w}I = (A + i\sqrt{\bar{w}}\,I)(A - i\sqrt{\bar{w}}\,I)$ is boundedly invertible), and
+Let $A \in \Bop$ satisfy $W(A) \subset S_{\pi/4}$ and let $w = r_0 e^{i\phi} \in \C_+$ ($r_0 > 0, \phi \in (-\pi/2, \pi/2)$). Write $\sqrt{w} := \sqrt{r_0}\,e^{i\phi/2}$ and $\sqrt{\bar{w}} := \sqrt{r_0}\,e^{-i\phi/2}$. The two boundary rays of $S_{\pi/4}$ define the supporting half-planes $\Pi_\pm := \{z \in \C : \RePart(e^{\mp i\pi/4} z) \ge 0\}$. The pole $-i\sqrt{\bar{w}}$ has argument $-\pi/2 - \phi/2 \in (-3\pi/4, -\pi/4)$, so $\RePart(e^{-i\pi/4}(-i\sqrt{\bar{w}})) = -\sqrt{r_0}\cos(\pi/4 - \phi/2) < 0$, and its reflection across $\partial\Pi_+$ is $\sqrt{w}$; symmetrically, $+i\sqrt{\bar{w}}$ lies strictly outside $\Pi_-$ with reflection $\sqrt{w}$. By Lemma~\ref{lem:cayley}, $A \pm i\sqrt{\bar{w}}\,I$ are boundedly invertible (hence $A^2 + \bar{w}I = (A + i\sqrt{\bar{w}}\,I)(A - i\sqrt{\bar{w}}\,I)$ is boundedly invertible), and
 \[
-U_+(w) := (A - \sqrt{w}\,I)(A + i\sqrt{\bar{w}}\,I)^{-1}, \qquad U_-(w) := (A - \sqrt{w}\,I)(A - i\sqrt{\bar{w}}\,I)^{-1}
+V_+(w) := (A - \sqrt{w}\,I)(A + i\sqrt{\bar{w}}\,I)^{-1}, \qquad V_-(w) := (A - \sqrt{w}\,I)(A - i\sqrt{\bar{w}}\,I)^{-1}
 \]
-satisfy $\|U_\pm(w)\| \le 1$. Since $\sqrt{w} = e^{i\phi} \sqrt{\bar{w}}$, the scalar identity
+satisfy $\|V_\pm(w)\| \le 1$. Since $\sqrt{w} = e^{i\phi} \sqrt{\bar{w}}$, the scalar identity
 \[
 \frac{1 + ie^{i\phi}}{2}(z - i\sqrt{\bar{w}}) + \frac{1 - ie^{i\phi}}{2}(z + i\sqrt{\bar{w}}) = z + e^{i\phi}\sqrt{\bar{w}} = z + \sqrt{w}
 \]
 multiplied by $(z - \sqrt{w})(z^2 + \bar{w})^{-1}$ yields the exact operator decomposition
 \[
-b_w^{S_{\pi/4}}(A) = \frac{1 + ie^{i\phi}}{2}\,U_+(w) + \frac{1 - ie^{i\phi}}{2}\,U_-(w).
+b_w^{S_{\pi/4}}(A) = \frac{1 + ie^{i\phi}}{2}\,V_+(w) + \frac{1 - ie^{i\phi}}{2}\,V_-(w).
 \]
 Consequently,
 \[
 \|b_w^{S_{\pi/4}}(A)\| \le \left|\frac{1 + ie^{i\phi}}{2}\right| + \left|\frac{1 - ie^{i\phi}}{2}\right|
 = \sqrt{\frac{1 - \sin\phi}{2}} + \sqrt{\frac{1 + \sin\phi}{2}} = \sqrt{1 + \cos\phi} \le \sqrt{2}.
 \]
-For any $w > 0$, the matrix $A = \sqrt{w}\,J_2 = \bigl(\begin{smallmatrix} \sqrt{w} & \sqrt{2w} \\ 0 & \sqrt{w} \end{smallmatrix}\bigr)$ has numerical range the closed disk $\overline{D}(\sqrt{w}, \sqrt{w/2}) \subset S_{\pi/4}$ and $b_w^{S_{\pi/4}}(\sqrt{w}\,J_2) = \bigl(\begin{smallmatrix} 0 & \sqrt{2} \\ 0 & 0 \end{smallmatrix}\bigr)$, attaining norm $\sqrt{2}$.
+For any $w > 0$, the matrix $A = \sqrt{w}\,J_2 = \bigl(\begin{smallmatrix} \sqrt{w} & \sqrt{2w} \\ 0 & \sqrt{w} \end{smallmatrix}\bigr)$ has numerical range $\overline{D}(\sqrt{w}, \sqrt{w/2}) \subset S_{\pi/4}$ and $b_w^{S_{\pi/4}}(\sqrt{w}\,J_2) = \bigl(\begin{smallmatrix} 0 & \sqrt{2} \\ 0 & 0 \end{smallmatrix}\bigr)$, attaining the uniform constant $\sqrt{2}$.
 
-When $w > 0$ ($\phi = 0$, $\sqrt{w} = \sqrt{\bar{w}} =: s > 0$), we also have $\frac{1+i}{2}(z - is) - \frac{1-i}{2}(z + is) = i(z - s)$, so
+When $w > 0$ ($\phi = 0$, $\sqrt{w} = \sqrt{\bar{w}} =: \omega > 0$), we also have $\frac{1+i}{2}(z - i\omega) - \frac{1-i}{2}(z + i\omega) = i(z - \omega)$, so
 \[
-\frac{1+i}{2}\,U_+(w) - \frac{1-i}{2}\,U_-(w) = i\,U_+(w) U_-(w).
+\frac{1+i}{2}\,V_+(w) - \frac{1-i}{2}\,V_-(w) = i\,V_+(w) V_-(w).
 \]
-Applying the Hilbert-space parallelogram identity $\|(1+i)u + (1-i)v\|^2 + \|(1+i)u - (1-i)v\|^2 = 4(\|u\|^2 + \|v\|^2)$ to $u = U_+(w)x$ and $v = U_-(w)x$ gives~\eqref{eq:parallelogram}.
+Applying the Hilbert-space parallelogram identity $\|(1+i)x_1 + (1-i)x_2\|^2 + \|(1+i)x_1 - (1-i)x_2\|^2 = 4(\|x_1\|^2 + \|x_2\|^2)$ to $x_1 = V_+(w)x$ and $x_2 = V_-(w)x$ gives~\eqref{eq:parallelogram}.
 
 Next, $\|b_w^{S_{\pi/4}}(A)\| \le \sqrt{2}$ for $w > 0$ is equivalent to $2(A^2 + wI)^*(A^2 + wI) - (A^2 - wI)^*(A^2 - wI) \ge 0$, which expands directly to~\eqref{eq:quad_pos}:
 \[
 (A^*)^2 A^2 + 3w\bigl(A^2 + (A^*)^2\bigr) + w^2 I \ge 0.
 \]
-For any nonzero $v \in \Hilb$, evaluating the quadratic form $\langle \cdot \, v, v \rangle$ gives $\|A^2 v\|^2 + 6w\RePart\langle A^2 v, v \rangle + w^2 \|v\|^2 \ge 0$ for all $w > 0$; minimizing over $w > 0$ (at $w = \|A^2 v\|/\|v\|$ if $A^2 v \neq 0$, and letting $w \to 0^+$ if $A^2 v = 0$) yields the equivalent homogeneous inequality $\|A^2 v\|\|v\| + 3\RePart\langle A^2 v, v \rangle \ge 0$.
+To see its equivalence with $\|A^2 v\|\|v\| + 3\RePart\langle A^2 v, v \rangle \ge 0$ for all $v \in \Hilb$: in the forward direction, if $A^2 v = 0$ the homogeneous inequality holds trivially ($0 \ge 0$), while if $A^2 v \neq 0$ and $v \neq 0$, evaluating the quadratic form of~\eqref{eq:quad_pos} at $w = \|A^2 v\|/\|v\| > 0$ gives $2\|A^2 v\|^2 + 6(\|A^2 v\|/\|v\|)\RePart\langle A^2 v, v \rangle \ge 0$, and dividing by $2\|A^2 v\|/\|v\|$ yields $\|A^2 v\|\|v\| + 3\RePart\langle A^2 v, v \rangle \ge 0$. Conversely, if $\|A^2 v\|\|v\| + 3\RePart\langle A^2 v, v \rangle \ge 0$, then for every $w > 0$, AM-GM gives $\|A^2 v\|^2 + w^2\|v\|^2 \ge 2w\|A^2 v\|\|v\| \ge -6w\RePart\langle A^2 v, v \rangle$, recovering~\eqref{eq:quad_pos}.
 
-Finally, we prove the Paulsen semidefinite duality characterization~\eqref{eq:sdp_dual} for finite $d \ge 2$. By Paulsen's similarity theorem~\cite{Paulsen2002} and the conformal map $z \mapsto z^2$ from $S_{\pi/4}$ to $\C_+$, an operator $A \in \C^{d \times d}$ satisfies $\psi_{cb, S_{\pi/4}}(A) \le \sqrt{2}$ if and only if there exists $S \in \mathrm{GL}_d(\C)$ with $\|S\|\|S^{-1}\| \le \sqrt{2}$ such that $S A^2 S^{-1}$ is accretive (i.e., $\RePart(S A^2 S^{-1}) \ge 0$). Setting $P := S^* S > 0$ and scaling so $\lambda_{\min}(P) \ge 1$, this condition is equivalent to the existence of Hermitian $P \in \C^{d \times d}$ satisfying
-\begin{equation}
-\label{eq:primal_sdp}
-I \le P \le 2I \qquad \text{and} \qquad P A^2 + (A^*)^2 P \ge 0.
-\end{equation}
-Fix first any $A \in \C^{d \times d}$ with $W(A) \subset \operatorname{int}(S_{\pi/4})$. Then $\sigma(A^2) \subset \C_+$, so the Lyapunov integral $P_0 := \int_0^\infty e^{-t(A^*)^2} e^{-t A^2} dt$ is strictly positive definite and solves $P_0 A^2 + (A^*)^2 P_0 = I > 0$. Rescaling $P_0$ so that $P_0 > I$ and choosing $\kappa_0 > \lambda_{\max}(P_0)$ shows that the primal semidefinite program
+Finally, we prove the Paulsen semidefinite duality characterization~\eqref{eq:sdp_dual} for finite $d \ge 2$. First consider any interior matrix $A \in \C^{d \times d}$ with $W(A) \subset \operatorname{int}(S_{\pi/4})$, so $\sigma(A^2) \subset \C_+$. The conformal map $a(z) := (z^2 - 1)/(z^2 + 1)$ sends $\operatorname{int}(S_{\pi/4})$ biholomorphically onto $\D$ with $a(\infty) = 1 \in \partial\D$, and $\sigma(a(A)) \subset \D$. Any matrix-valued rational function $R : \C \to \C^{m \times n}$ bounded by $1$ on $S_{\pi/4}$ (including at $\infty$) pulls back via $\widetilde{R}(\zeta) := R(\sqrt{(1+\zeta)/(1-\zeta)})$ to a bounded analytic matrix function on $\D$ with $\sup_{\zeta \in \D} \|\widetilde{R}(\zeta)\| \le 1$, which is approximated uniformly on the compact set $\sigma(a(A)) \subset \D$ by the dilated functions $\widetilde{R}(r\zeta)$ ($r \uparrow 1$) and their Taylor polynomials; conversely every matrix polynomial $P(\zeta)$ on $\D$ yields $P(a(z))$ rational and bounded on $S_{\pi/4}$. Hence $\psi_{cb, S_{\pi/4}}(A) = \psi_{cb,\D}(a(A))$. By Paulsen's similarity theorem for completely bounded homomorphisms on the disk algebra~\cite[Theorem 9.1 and Corollary 9.2]{Paulsen2002} (see also~\cite[eq.~(2.2)]{Crouzeix2016}),
 \[
-\kappa^*(A) := \inf \bigl\{\kappa \in \R : \exists P = P^* \text{ with } P \ge I, \; \kappa I - P \ge 0, \; P A^2 + (A^*)^2 P \ge 0\bigr\}
+\psi_{cb, S_{\pi/4}}(A) = \inf\bigl\{ \|G\|\|G^{-1}\| : G \in \mathrm{GL}_d(\C), \; \|G a(A) G^{-1}\| \le 1 \bigr\}.
 \]
-is strictly feasible (Slater's condition holds). Its Lagrangian dual with multipliers $Y_1, Y_2, X \ge 0$ is
+Writing $B := G a(A) G^{-1} = (G A^2 G^{-1} - I)(G A^2 G^{-1} + I)^{-1}$ (where $A^2 + I$ is invertible since $\sigma(A^2) \subset \C_+$), the Cayley identity
+\[
+I - B^* B = 2(G A^2 G^{-1} + I)^{-*}\bigl(G A^2 G^{-1} + (G A^2 G^{-1})^*\bigr)(G A^2 G^{-1} + I)^{-1}
+\]
+shows that $\|G a(A) G^{-1}\| \le 1$ is equivalent to $G A^2 G^{-1} + (G A^2 G^{-1})^* \ge 0$, which upon setting $P := G^* G > 0$ reads $P A^2 + (A^*)^2 P \ge 0$. Scaling $P$ so that $\lambda_{\min}(P) = 1$, we have $\|G\|\|G^{-1}\| = \sqrt{\lambda_{\max}(P)/\lambda_{\min}(P)} = \sqrt{\lambda_{\max}(P)}$, so $\psi_{cb, S_{\pi/4}}(A)^2 = \kappa^*(A)$, where
+\[
+\kappa^*(A) := \inf \bigl\{\kappa \in \R : \exists P = P^* \text{ with } P \ge I, \; \kappa I - P \ge 0, \; P A^2 + (A^*)^2 P \ge 0\bigr\}.
+\]
+Moreover, by compactness of $\{P = P^* : I \le P \le (\kappa^*(A) + 1)I, \; P A^2 + (A^*)^2 P \ge 0\}$, the infimum $\kappa^*(A)$ (and hence Paulsen's similarity infimum, via $G = P^{1/2}$) is attained.
+
+Because $\sigma(A^2) \subset \C_+$, the Lyapunov integral $P_0 := \int_0^\infty e^{-t(A^*)^2} e^{-t A^2}\,dt$ is strictly positive definite and solves $P_0 A^2 + (A^*)^2 P_0 = I > 0$; rescaling $P_0$ so that $P_0 > I$ and choosing $\kappa_0 > \lambda_{\max}(P_0)$ shows that the primal SDP defining $\kappa^*(A)$ satisfies Slater's condition. Its Lagrangian dual with multipliers $Y_1, Y_2, X \ge 0$ is
 \[
 \sup \bigl\{\Tr(Y_1) : Y_1, Y_2, X \ge 0, \; \Tr(Y_2) = 1, \; Y_2 - Y_1 = A^2 X + X(A^*)^2\bigr\}.
 \]
-By strong SDP duality, $\kappa^*(A) \le 2$ holds if and only if $\Tr(Y_1) \le 2\Tr(Y_2)$ for every $Y_1, Y_2, X \ge 0$ with $Y_2 - Y_1 = H(X) := A^2 X + X(A^*)^2$. Writing the Jordan decomposition $H(X) = H_+ - H_-$ with spectral projections $P_+, P_-$, any $Y_1, Y_2 \ge 0$ with $Y_2 - Y_1 = H(X)$ satisfies $\Tr(Y_2) = \Tr(P_+ Y_1 + H_+) + \Tr(P_- Y_2) \ge \Tr(H_+)$ and $\Tr(Y_1) = \Tr(Y_2) - \Tr(H(X))$, hence
+By strong SDP duality, $\kappa^*(A) \le 2$ holds if and only if $\Tr(Y_1) \le 2\Tr(Y_2)$ for every $Y_1, Y_2, X \ge 0$ with $Y_2 - Y_1 = H_A(X) := A^2 X + X(A^*)^2$ (note that the degenerate case $\Tr(Y_2) = 0$ forces $Y_2 = 0$ and $H_A(X) = -Y_1 \le 0$, where $2\Tr(Y_2) - \Tr(Y_1) = -\Tr(Y_1) = \tfrac{1}{2}(\|H_A(X)\|_1 + 3\Tr(H_A(X)))$ also holds). Writing the Jordan decomposition $H_A(X) = H_+ - H_-$ with spectral projections $P_+, P_-$, any $Y_1, Y_2 \ge 0$ with $Y_2 - Y_1 = H_A(X)$ satisfies $\Tr(Y_2) = \Tr(P_+ Y_1 + H_+) + \Tr(P_- Y_2) \ge \Tr(H_+)$ and $\Tr(Y_1) = \Tr(Y_2) - \Tr(H_A(X))$, hence
 \[
-2\Tr(Y_2) - \Tr(Y_1) = \Tr(Y_2) + \Tr(H(X)) \ge \Tr(H_+) + \Tr(H(X)) = \frac{\|H(X)\|_1 + 3\Tr(H(X))}{2},
+2\Tr(Y_2) - \Tr(Y_1) = \Tr(Y_2) + \Tr(H_A(X)) \ge \Tr(H_+) + \Tr(H_A(X)) = \frac{\|H_A(X)\|_1 + 3\Tr(H_A(X))}{2},
 \]
-with equality at $Y_2 = H_+$, $Y_1 = H_-$. Thus $\kappa^*(A) \le 2$ holds if and only if $\|H(X)\|_1 + 3\Tr(H(X)) \ge 0$ for all $X \ge 0$. For a boundary matrix $A$ with $W(A) \subset S_{\pi/4}$, applying this equivalence to $A_\epsilon := A + \epsilon I$ ($W(A_\epsilon) \subset \operatorname{int}(S_{\pi/4})$) and passing to the limit $\epsilon \to 0^+$ via compactness of $\{P : I \le P \le 2I\}$ and continuity of $A \mapsto \|H(X)\|_1 + 3\Tr(H(X))$ yields~\eqref{eq:sdp_dual}. At rank-one $X = v v^*$, $H(vv^*) = (A^2 v)v^* + v(A^2 v)^*$ has eigenvalues $\RePart\langle A^2 v, v \rangle \pm \|A^2 v\|\|v\|$, so $\|H(vv^*)\|_1 = 2\|A^2 v\|\|v\|$ and $\Tr(H(vv^*)) = 2\RePart\langle A^2 v, v \rangle$, recovering~\eqref{eq:quad_pos}. \hfill $\square$
+with equality at $Y_2 = H_+$, $Y_1 = H_-$. Thus, for every $A$ with $W(A) \subset \operatorname{int}(S_{\pi/4})$, $\psi_{cb, S_{\pi/4}}(A) \le \sqrt{2}$ holds if and only if $\|H_A(X)\|_1 + 3\Tr(H_A(X)) \ge 0$ for all $X \ge 0$.
 
-\section{Proof of Theorem~\ref{thm:hyperbola}: Open Problem 13 at \texorpdfstring{$\alpha = \pi/4, d = 2$}{alpha = pi/4, d = 2}}
+To pass from $\operatorname{int}(S_{\pi/4})$ to all $A \in \C^{d \times d}$ with $W(A) \subset S_{\pi/4}$ in~\eqref{eq:sdp_dual}, observe that for any $A$ with $W(A) \subset S_{\pi/4}$ and $\epsilon > 0$, the shift $A_\epsilon := A + \epsilon I$ satisfies $W(A_\epsilon) \subset \operatorname{int}(S_{\pi/4})$. For any matrix-valued rational function $R$ bounded by $1$ on $S_{\pi/4}$ (having no poles in $S_{\pi/4}$), $\|R(A)\| = \lim_{\epsilon \to 0^+} \|R(A_\epsilon)\| \le \sup_{W(B) \subset \operatorname{int}(S_{\pi/4})} \psi_{cb, S_{\pi/4}}(B)$, so $C_{cb}(S_{\pi/4}, d) = \sup_{W(B) \subset \operatorname{int}(S_{\pi/4})} \psi_{cb, S_{\pi/4}}(B)$. On the dual side, continuity of $A \mapsto \|H_A(X)\|_1 + 3\Tr(H_A(X))$ along $A_\epsilon \to A$ shows that nonnegativity on $\{W(A) \subset \operatorname{int}(S_{\pi/4})\}$ is equivalent to nonnegativity on $\{W(A) \subset S_{\pi/4}\}$, proving~\eqref{eq:sdp_dual}. At rank-one $X = vv^*$, $H_A(vv^*) = (A^2 v)v^* + v(A^2 v)^*$ has nonzero eigenvalues $\RePart\langle A^2 v, v \rangle \pm \|A^2 v\|\|v\|$, so $\|H_A(vv^*)\|_1 = 2\|A^2 v\|\|v\|$ and $\Tr(H_A(vv^*)) = 2\RePart\langle A^2 v, v \rangle$, recovering~\eqref{eq:quad_pos}. \hfill $\square$
+
+\section{Proof of Theorem~\ref{thm:hyperbola} and Proposition~\ref{prop:axis_cancel}}
 \label{sec:hyperbola}
 
-\subsection{Proof of Theorem~\ref{thm:hyperbola}(a): Equality and strict non-attainment}
+\subsection{Proof of Theorem~\ref{thm:hyperbola}: Equality, strict non-attainment, and uniqueness}
 
-Let $A \in \C^{2 \times 2}$ satisfy $W(A) \subset \Omega_{\pi/4}$. If $A$ is normal, then $\psi_{\Omega_{\pi/4}}(A) = 1 < \sqrt{2}$. Suppose $A$ is non-normal. Then no eigenvalue of $A$ can lie on $\partial\Omega_{\pi/4}$: if $Av = \lambda v$ ($\|v\| = 1$) with $\lambda \in \partial\Omega_{\pi/4}$, let $H_\theta$ be the supporting half-plane of $\Omega_{\pi/4}$ at $\lambda$, so $L := \RePart(e^{-i\theta} A) - s(\theta) I \ge 0$ satisfies $\langle L v, v \rangle = 0$; hence $Lv = 0$, giving $e^{i\theta} A^* v = (2s(\theta) - e^{-i\theta}\lambda) v = e^{i\theta}\bar{\lambda} v$, so $A^* v = \bar{\lambda} v$ and $A$ is normal, a contradiction. Thus $\sigma(A) = \{z_1, z_2\} \subset \operatorname{int}(\Omega_{\pi/4})$.
+Let $A \in \C^{2 \times 2}$ satisfy $W(A) \subset \Omega_{\pi/4}$. If $A$ is normal, then $\psi_{\Omega_{\pi/4}}(A) = 1 < \sqrt{2}$. Suppose $A$ is non-normal. Then no eigenvalue of $A$ can lie on $\partial\Omega_{\pi/4}$: if $Av = \lambda v$ ($\|v\| = 1$) with $\lambda \in \partial\Omega_{\pi/4}$, let $H_\theta$ be the supporting half-plane of $\Omega_{\pi/4}$ at $\lambda$, so $L := \RePart(e^{-i\theta} A) - \sigma(\theta) I \ge 0$ satisfies $\langle L v, v \rangle = 0$; hence $Lv = 0$, giving $e^{i\theta} A^* v = (2\sigma(\theta) - e^{-i\theta}\lambda) v = e^{i\theta}\bar{\lambda} v$, so $A^* v = \bar{\lambda} v$ and $A$ is normal, a contradiction. Thus $\sigma(A) = \{z_1, z_2\} \subset \operatorname{int}(\Omega_{\pi/4})$.
 
-By Pick interpolation (when $z_1 \neq z_2$) and the Schwarz-Pick lemma (when $z_1 = z_2$), the supremum $\psi_{\Omega_{\pi/4}}(A)$ over $\{f \in \mathcal{A}(\Omega_{\pi/4}) : \|f\|_{\Omega_{\pi/4}} \le 1\}$ is attained by a unimodular multiple of a degree-one Blaschke factor $b_w^{\Omega_{\pi/4}}$ for some $w \in \C_+$ (we prove this explicitly in Section~\ref{sec:phase} alongside~\eqref{eq:2x2_formula}). By Theorem~\ref{thm:blaschke}(a),
+If $\psi_{\Omega_{\pi/4}}(A) = 1$, then $\psi_{\Omega_{\pi/4}}(A) < \sqrt{2}$ trivially. If $\psi_{\Omega_{\pi/4}}(A) > 1$, then by Theorem~\ref{thm:phase} (proved independently in Section~\ref{sec:phase}), $\psi_{\Omega_{\pi/4}}(A) = \psi_{cb,\Omega_{\pi/4}}(A)$ is attained by a unimodular multiple of a degree-one Blaschke factor $b_w^{\Omega_{\pi/4}}$ for some $w \in \C_+$. By Theorem~\ref{thm:blaschke}(a),
 \[
 \psi_{\Omega_{\pi/4}}(A) = \|b_w^{\Omega_{\pi/4}}(A)\| \le \sqrt{1 + \frac{|w+1| - |w-1|}{2}} \le \sqrt{2}.
 \]
-By Paulsen's theorem~\cite{Paulsen1987}, $C(\Omega,2) = C_{cb}(\Omega,2)$, and therefore $C_{cb}(\Omega_{\pi/4},2) = C(\Omega_{\pi/4},2) \le \sqrt{2}$.
+Therefore $C_{cb}(\Omega_{\pi/4},2) = C(\Omega_{\pi/4},2) \le \sqrt{2}$.
 
 To prove the reverse bound $C(\Omega_{\pi/4}, 2) \ge \sqrt{2}$, consider $A_x = \bigl(\begin{smallmatrix} x & c_x \\ 0 & x \end{smallmatrix}\bigr)$ for $x \ge \sqrt{2}$, where $c_x := \sqrt{2(x^2 - 1)}$. For any $(u, v) \in \partial\Omega_{\pi/4}$ ($u \ge 1/\sqrt{2}$, $v^2 = u^2 - \tfrac{1}{2}$),
 \[
@@ -440,7 +449,7 @@ Thus $C(\Omega_{\pi/4}, 2) = C_{cb}(\Omega_{\pi/4}, 2) = \sqrt{2}$.
 
 We now prove \emph{strict non-attainment}: suppose for contradiction that some $A \in \C^{2 \times 2}$ with $W(A) \subset \Omega_{\pi/4}$ satisfies $\psi_{\Omega_{\pi/4}}(A) = \sqrt{2}$, so $\|b_w^{\Omega_{\pi/4}}(A)\| = \sqrt{2}$ for some $w \in \C_+$. By Theorem~\ref{thm:blaschke}(a), we must have $S = 1$, i.e., $w = t \in [1, \infty)$. Let $x \in \C^2$ be a unit vector with $\|b_t^{\Omega_{\pi/4}}(A) x\| = \sqrt{2}$, and set $y := b_t^{\Omega_{\pi/4}}(A) x / \sqrt{2}$ (a unit vector), so that $b_t^{\Omega_{\pi/4}}(A^*) y = b_t^{\Omega_{\pi/4}}(A)^* y = \sqrt{2}\,x$.
 
-\emph{Subcase $t = 1$.} Using the Hadamard factorization $b_1^{\Omega_{\pi/4}}(A) = \frac{1}{\sqrt{2}}\begin{pmatrix} I & C \end{pmatrix}(M(1)\otimes I)\binom{I}{C}$ with $C = I - \sqrt{2}A^{-1}$ and $\|C\| \le 1$, equality in Cauchy-Schwarz gives
+\emph{Subcase $t = 1$.} Using the unitary factorization $b_1^{\Omega_{\pi/4}}(A) = \frac{1}{\sqrt{2}}\begin{pmatrix} I & C \end{pmatrix}(M(1)\otimes I)\binom{I}{C}$ with $C = I - \sqrt{2}A^{-1}$ and $\|C\| \le 1$, equality in Cauchy-Schwarz gives
 \[
 2 = \sqrt{2}\langle b_1^{\Omega_{\pi/4}}(A) x, y \rangle = \left\langle (M(1)\otimes I)\binom{x}{Cx}, \binom{y}{C^* y} \right\rangle \le \sqrt{\|x\|^2 + \|Cx\|^2}\sqrt{\|y\|^2 + \|C^* y\|^2} \le 2,
 \]
@@ -457,29 +466,35 @@ is unitary (verified algebraically in Lean 4 as \texttt{unitary\_Mt\_row\_norm\_
 \]
 Multiplying on the left by $(b^2+1)(A^2 + b^2 I)$ yields $Q_t(A) x = 0$, where $Q_t$ is the quadratic polynomial
 \[
-Q_t(z) = (1 - ib\beta) z^2 + (2ib^3 + 3ib - \beta) z + (b^2 + 1)(1 - ib\beta).
+Q_t(z) = (1 - ib\beta) z^2 + \bigl(-\beta + i(2b^3 + 3b)\bigr) z + (b^2 + 1)(1 - ib\beta).
 \]
-Let $\zeta_1, \zeta_2 \in \C$ be the two roots of $Q_t(z) = 0$. By Vieta's formulas and $\beta^2 = b^2 + 2$ (formally checked in Lean 4 as \texttt{Qt\_trace\_im\_identities} and \texttt{Qt\_trace\_im\_strictly\_pos}),
+Let $\zeta_1, \zeta_2 \in \C$ be the two roots of $Q_t(z) = 0$. By Vieta's formulas,
 \[
 \zeta_1 \zeta_2 = b^2 + 1 > 0, \qquad
-\ImPart(\zeta_1 + \zeta_2) = -\frac{(2b^3 + 3b) + b\beta^2}{1 + b^2\beta^2} = -\frac{b(3b^2 + 5)}{(b^2 + 1)^2} < 0.
+\zeta_1 + \zeta_2 = \frac{\bigl(\beta - i(2b^3 + 3b)\bigr)(1 + ib\beta)}{1 + b^2\beta^2}.
+\]
+Using $\beta^2 = b^2 + 2$ (formally verified directly from the complex coefficients in Lean 4 as \texttt{Qt\_trace\_im\_identities} and \texttt{Qt\_trace\_im\_strictly\_pos}), we obtain $1 + b^2\beta^2 = (b^2 + 1)^2$ and
+\[
+\ImPart(\zeta_1 + \zeta_2) = \frac{b\beta^2 - (2b^3 + 3b)}{1 + b^2\beta^2} = -\frac{b(b^2 + 1)}{(b^2 + 1)^2} = -\frac{b}{b^2 + 1} < 0.
 \]
 In particular, $\zeta_1 \neq \zeta_2$ (if $\zeta_1 = \zeta_2 = \zeta$, then $\zeta^2 = b^2 + 1 > 0$ forces $\zeta \in \R$, contradicting $\ImPart(2\zeta) < 0$). Moreover, $x$ cannot be an eigenvector of $A$, since $Ax = \mu x$ with $\mu \in \Omega_{\pi/4}$ would give $\|b_t^{\Omega_{\pi/4}}(A)x\| = |b_t^{\Omega_{\pi/4}}(\mu)| \le 1 < \sqrt{2}$. Hence $(A - \zeta_2 I)x \neq 0$ and $(A - \zeta_1 I)(A - \zeta_2 I)x = 0$, so $\zeta_1 \in \sigma(A)$; symmetrically, $(A - \zeta_1 I)x \neq 0$ and $(A - \zeta_2 I)(A - \zeta_1 I)x = 0$, so $\zeta_2 \in \sigma(A)$. Because $A \in \C^{2 \times 2}$ and $\zeta_1 \neq \zeta_2$, we conclude $\sigma(A) = \{\zeta_1, \zeta_2\}$ and hence
 \[
-\ImPart(\Tr A) = \ImPart(\zeta_1 + \zeta_2) = -\frac{b(3b^2 + 5)}{(b^2 + 1)^2} < 0.
+\ImPart(\Tr A) = \ImPart(\zeta_1 + \zeta_2) = -\frac{b}{b^2 + 1} < 0.
 \]
 However, $A^*$ also satisfies $W(A^*) = \overline{W(A)} \subset \Omega_{\pi/4}$ and $\|b_t^{\Omega_{\pi/4}}(A^*) y\| = \sqrt{2}$, so the identical argument applied to $A^*$ yields $\ImPart(\Tr A^*) < 0$, contradicting $\ImPart(\Tr A^*) = -\ImPart(\Tr A) > 0$. This proves strict non-attainment on $\Omega_{\pi/4}$.
 
-\paragraph{Uniqueness of $J_2$ on $S_{\pi/4}$.}
-Suppose $A \in \C^{2 \times 2}$ with $W(A) \subset S_{\pi/4}$ attains $\psi_{S_{\pi/4}}(A) = \sqrt{2}$. By Pick interpolation and Theorem~\ref{thm:blaschke}(b), $\|b_w^{S_{\pi/4}}(A)\| = \sqrt{2}$ for some $w \in \C_+$ with $\cos(\arg w) = 1$, so $w > 0$. Rescaling $A$ by $1/\sqrt{w}$, assume $w = 1$, and let $x \in \C^2$ be a unit vector with $\|b_1^{S_{\pi/4}}(A) x\| = \sqrt{2}$. Evaluating the parallelogram identity~\eqref{eq:parallelogram} at $x$ gives
+\paragraph{Equality $C(S_{\pi/4}, 2) = \sqrt{2}$ and uniqueness of $J_2$ on $S_{\pi/4}$.}
+Let $A \in \C^{2 \times 2}$ satisfy $W(A) \subset S_{\pi/4}$. If $A$ is normal, $\psi_{S_{\pi/4}}(A) = 1 < \sqrt{2}$. If $A$ is non-normal, then no eigenvalue of $A$ can lie on $\partial S_{\pi/4}$ (including the vertex $0$): indeed, if $Av = \lambda v$ ($\|v\| = 1$) with $\lambda \in \partial S_{\pi/4}$, then $\lambda$ lies on $\partial\Pi_\epsilon$ for at least one $\epsilon \in \{+, -\}$ (at $\lambda = 0$, on both), so $L := \RePart(e^{-i\epsilon\pi/4} A) \ge 0$ satisfies $\langle Lv, v \rangle = \RePart(e^{-i\epsilon\pi/4}\lambda) = 0$; hence $Lv = 0$, yielding $A^* v = -e^{-i\epsilon\pi/2}\lambda v = \bar{\lambda} v$ (since either $\lambda = 0$ or $\arg\lambda = \epsilon\pi/4$), so $A$ is normal, a contradiction. Thus $\sigma(A) \subset \operatorname{int}(S_{\pi/4})$. Whenever $\psi_{S_{\pi/4}}(A) > 1$, Theorem~\ref{thm:phase} implies $\psi_{S_{\pi/4}}(A) = \|b_w^{S_{\pi/4}}(A)\|$ for some $w \in \C_+$, and Theorem~\ref{thm:blaschke}(b) gives $\psi_{S_{\pi/4}}(A) \le \sqrt{1+\cos(\arg w)} \le \sqrt{2}$; combined with $\|b_1^{S_{\pi/4}}(J_2)\| = \sqrt{2}$, this gives $C(S_{\pi/4}, 2) = C_{cb}(S_{\pi/4}, 2) = \sqrt{2}$.
+
+Finally, suppose $A \in \C^{2 \times 2}$ with $W(A) \subset S_{\pi/4}$ attains $\psi_{S_{\pi/4}}(A) = \sqrt{2}$. Then $A$ is non-normal, so $\|b_w^{S_{\pi/4}}(A)\| = \sqrt{2}$ for some $w \in \C_+$ with $\cos(\arg w) = 1$, hence $w > 0$. Rescaling $A$ by $1/\sqrt{w}$, assume $w = 1$, and let $x \in \C^2$ be a unit vector with $\|b_1^{S_{\pi/4}}(A) x\| = \sqrt{2}$. Evaluating the parallelogram identity~\eqref{eq:parallelogram} at $x$ gives
 \[
-2 + \|U_+(1) U_-(1) x\|^2 = \|U_+(1) x\|^2 + \|U_-(1) x\|^2 \le 2,
+2 + \|V_+(1) V_-(1) x\|^2 = \|V_+(1) x\|^2 + \|V_-(1) x\|^2 \le 2,
 \]
-forcing $U_+(1) U_-(1) x = 0$. Since $U_+(1) U_-(1) = (A - I)^2 (A^2 + I)^{-1}$, we obtain $(A - I)^2 x = 0$. Because $x$ cannot be an eigenvector of $A$ (else $\|b_1^{S_{\pi/4}}(A) x\| = |b_1^{S_{\pi/4}}(1)| = 0$), $(A - I)x \neq 0$, so $A$ is a $2 \times 2$ Jordan block with repeated eigenvalue $1$: unitarily similar to $\bigl(\begin{smallmatrix} 1 & c \\ 0 & 1 \end{smallmatrix}\bigr)$ with $c > 0$. The numerical range $\overline{D}(1, c/2)$ lies in $S_{\pi/4}$ iff $c \le \sqrt{2}$, and $\|b_1^{S_{\pi/4}}(A)\| = c = \sqrt{2}$ forces $c = \sqrt{2}$, proving uniqueness of $J_2$. \hfill $\square$
+forcing $V_+(1) V_-(1) x = 0$. Since $V_+(1) V_-(1) = (A - I)^2 (A^2 + I)^{-1}$, we obtain $(A - I)^2 x = 0$. Because $x$ cannot be an eigenvector of $A$ (else $\|b_1^{S_{\pi/4}}(A) x\| = |b_1^{S_{\pi/4}}(1)| = 0$), $(A - I)x \neq 0$, so $A$ is a $2 \times 2$ Jordan block with repeated eigenvalue $1$: unitarily similar to $\bigl(\begin{smallmatrix} 1 & c \\ 0 & 1 \end{smallmatrix}\bigr)$ with $c > 0$. The numerical range $\overline{D}(1, c/2)$ lies in $S_{\pi/4}$ iff $c \le \sqrt{2}$, and $\|b_1^{S_{\pi/4}}(A)\| = c = \sqrt{2}$ forces $c = \sqrt{2}$, proving uniqueness of $J_2$. \hfill $\square$
 
-\subsection{Proof of Theorem~\ref{thm:hyperbola}(b): All-\texorpdfstring{$\alpha$}{alpha} axis disk cancellation}
+\subsection{Proof of Proposition~\ref{prop:axis_cancel}: All-\texorpdfstring{$\alpha$}{alpha} axis disk cancellation}
 
-For $\alpha \in (0, \pi/2)$, write $\nu := \pi/(2\alpha) > 1$. The map $\zeta \mapsto \cosh\zeta$ maps the open horizontal half-strip $\Sigma_\alpha := \{\zeta = u + iv : u > 0, \; |v| < \alpha\}$ biholomorphically onto $\operatorname{int}(\Omega_\alpha) \setminus (0, 1]$ and extends continuously across the slit $[ \cos\alpha, 1 ]$ to a biholomorphism between the symmetric strip $\{|v| < \alpha\}$ modulo $\zeta \sim -\zeta$ and $\operatorname{int}(\Omega_\alpha)$: specifically, on $\partial\Omega_\alpha$ we have $z = \cosh(u \pm i\alpha) = \cos\alpha\cosh u \pm i\sin\alpha\sinh u$ ($u \in \R$), and $\Phi_\alpha(\cosh(u \pm i\alpha)) = \cosh(\nu u \pm i\pi/2) = \pm i\sinh(\nu u) \in i\R$. Since $\Phi_\alpha(z)$ is an even analytic function of $\operatorname{arccosh}(z)$, it extends holomorphically across $z = 1$ (where $\Phi_\alpha(x) = \cos(\nu \arccos x)$ for $x \in [\cos\alpha, 1]$) and maps $\operatorname{int}(\Omega_\alpha)$ conformally onto $\C_+$.
+For $\alpha \in (0, \pi/2)$, write $\nu := \pi/(2\alpha) > 1$. The function $\zeta \mapsto \cosh\zeta$ maps the open half-strip $\{u + iv : u > 0, \; |v| < \alpha\}$ biholomorphically onto $\operatorname{int}(\Omega_\alpha) \setminus [\cos\alpha, 1]$, maps the vertical segment $\{iv : v \in [0, \alpha)\}$ bijectively onto $(\cos\alpha, 1]$, and maps the horizontal boundary rays $\{u \pm i\alpha : u \ge 0\}$ onto $\partial\Omega_\alpha$ via $\cosh(u \pm i\alpha) = \cos\alpha\cosh u \pm i\sin\alpha\sinh u$. Because $\zeta \mapsto \cosh(\nu\zeta)$ is even and holomorphic on the open strip $\{|v| < \alpha\}$, its local power series at $\zeta = 0$ is a function of $\zeta^2$ (hence of $\cosh\zeta - 1$), so it descends to a single-valued holomorphic function $\Phi_\alpha(z) = \cosh(\nu\operatorname{arccosh} z)$ on $\operatorname{int}(\Omega_\alpha)$ with $\Phi_\alpha(x) = \cos(\nu\arccos x) \in (0, 1]$ for $x \in (\cos\alpha, 1]$. On the boundary $\partial\Omega_\alpha$, $\Phi_\alpha(\cosh(u \pm i\alpha)) = \cosh(\nu u \pm i\pi/2) = \pm i\sinh(\nu u) \in i\R$ traverses $i\R$ bijectively as $z$ traverses $\partial\Omega_\alpha$, so $\Phi_\alpha$ maps $\operatorname{int}(\Omega_\alpha)$ conformally onto $\C_+$.
 
 For any $x \ge \sec\alpha$ and any point $(a, b) \in \partial\Omega_\alpha$ ($a \ge \cos\alpha$, $b^2 = \tan^2\alpha (a^2 - \cos^2\alpha)$),
 \[
@@ -492,42 +507,72 @@ with equality at $a = x\cos^2\alpha \ge \cos\alpha$. Writing $x = \cosh u$ ($u =
 \end{align*}
 \hfill $\square$
 
-\section{Proof of Theorem~\ref{thm:phase}: \texorpdfstring{$2 \times 2$}{2x2} Sector Phase Transition at \texorpdfstring{$\alpha = \pi/4$}{alpha = pi/4}}
+\section{Proof of Theorem~\ref{thm:phase}: \texorpdfstring{$2 \times 2$}{2x2} Spectral Formula and Phase Transition}
 \label{sec:phase}
 
-We first give a short self-contained proof of~\eqref{eq:2x2_formula} (cf.~\cite{Crouzeix2004,Paulsen1987}). Up to unitary similarity, a non-normal $A \in \C^{2 \times 2}$ with $\sigma(A) = \{z_1, z_2\} \subset \operatorname{int}(\Omega)$ has Schur form $A = \bigl(\begin{smallmatrix} z_1 & c \\ 0 & z_2 \end{smallmatrix}\bigr)$ with $c > 0$. If $z_1 = z_2 = z$, then $f(A) = \bigl(\begin{smallmatrix} f(z) & c f'(z) \\ 0 & f(z) \end{smallmatrix}\bigr)$, and by the Schwarz-Pick lemma $|f'(z)| \le 2\rho_\Omega(z)(1 - |f(z)|^2)$ (attained by $f(z) = a$ with a degree-one Blaschke factor). Optimizing over $a = |f(z)| \in [0, 1]$ gives $\|f(A)\| \le \max(1, c\rho_\Omega(z))$, attained at $f(z) = 0$ (i.e., $b_{\Phi(z)}$) whenever $c\rho_\Omega(z) > 1$.
+We first give a self-contained proof of~\eqref{eq:2x2_formula}, including the completely bounded equality $\psi_{cb,\Omega}(A) = \psi_\Omega(A)$ for all bounded and unbounded convex domains $\Omega \neq \C$ (cf.~\cite{Crouzeix2004,Paulsen1987}). Up to unitary similarity, a non-normal $A \in \C^{2 \times 2}$ with $\sigma(A) = \{z_1, z_2\} \subset \operatorname{int}(\Omega)$ has Schur form $A = \bigl(\begin{smallmatrix} z_1 & c \\ 0 & z_2 \end{smallmatrix}\bigr)$ with $c > 0$.
 
-If $z_1 \neq z_2$, set $r := c/|z_2 - z_1| > 0$, $t := \tanh(\rho_\Omega(z_1, z_2)) = \bigl|\frac{\Phi(z_2)-\Phi(z_1)}{\Phi(z_2)+\overline{\Phi(z_1)}}\bigr| \in (0, 1)$, and $\alpha_P := \tanh(\rho_\Omega(z_1, z_2)/2) = t/(1 + \sqrt{1-t^2})$. For any $f \in \mathcal{A}(\Omega)$ with $\|f\|_\Omega \le 1$, write $a_j = f(z_j) \in \overline{\D}$; then $f(A)$ is unitarily similar to $M = \bigl(\begin{smallmatrix} a_1 & r(a_2 - a_1) \\ 0 & a_2 \end{smallmatrix}\bigr)$, and Pick's theorem gives the sharp constraint $|(a_2 - a_1)/(1 - \bar{a}_1 a_2)| \le t$, attained by degree-one Blaschke factors. A direct calculation shows that for any $K \ge 1$,
+\paragraph{Case $z_1 = z_2 = z$.}
+For any rational function $f$ bounded by $1$ on $\Omega$, $f(A) = \bigl(\begin{smallmatrix} f(z) & c f'(z) \\ 0 & f(z) \end{smallmatrix}\bigr)$. Writing $g := f \circ \Phi^{-1} : \C_+ \to \overline{\D}$, the Schwarz-Pick lemma on $\C_+$ gives $|g'(\Phi(z))| \le (1 - |g(\Phi(z))|^2)/(2\RePart\Phi(z))$, and hence
 \[
-\|M\| \le K \iff (K^2 - |a_1|^2)(K^2 - |a_2|^2) \ge K^2 r^2 |a_2 - a_1|^2.
+|f'(z)| = |g'(\Phi(z))||\Phi'(z)| \le \rho_\Omega(z)\bigl(1 - |f(z)|^2\bigr), \qquad \rho_\Omega(z) = \frac{|\Phi'(z)|}{2\RePart\Phi(z)},
 \]
-Using the identity $|1 - \bar{a}_1 a_2|^2 - |a_2 - a_1|^2 = (1 - |a_1|^2)(1 - |a_2|^2)$, write $m(a_1, a_2) := (K^2 - |a_1|^2)(K^2 - |a_2|^2) - K^2 r^2 |a_2 - a_1|^2$. On the Pick boundary $|a_2 - a_1| = t|1 - \bar{a}_1 a_2|$ (which dominates the interior by the maximum principle in $a_2$), if $K = 1$ we have $m(a_1, a_2) = |a_2 - a_1|^2\bigl((1 - t^2)/t^2 - r^2\bigr)$, so $\psi_\Omega(A) = 1$ iff $r \le \sqrt{1 - t^2}/t$, which is equivalent to $(r + \sqrt{1+r^2})\alpha_P \le 1$. When $r > \sqrt{1-t^2}/t$, set $K := (r + \sqrt{1+r^2})\alpha_P > 1$, so that $4 K^2 r^2 \alpha_P^2 = (K^2 - \alpha_P^2)^2$. Every pair $(a_1, a_2) \in \D^2$ on the Pick sphere $|(a_2 - a_1)/(1 - \bar{a}_1 a_2)| = t$ is unitarily (rotationally) equivalent to the hyperbolic-midpoint parameterization
+with equality attained by degree-one Blaschke factors. Setting $r_0 := |f(z)| \in [0, 1]$ and $d_0 := c\rho_\Omega(z) > 0$, we have $\|f(A)\| \le K$ ($K \ge 1$) iff $(K^2 - r_0^2)^2 \ge K^2 c^2 |f'(z)|^2$. Writing $K^2 - r_0^2 = (K^2 - 1) + (1 - r_0^2)$, the bound holds for all $r_0 \in [0, 1]$ with $|f'(z)| \le \rho_\Omega(z)(1 - r_0^2)$ iff
+\[
+K^2 - 1 \ge (K d_0 - 1)(1 - r_0^2) \qquad (\forall r_0 \in [0, 1]).
+\]
+The right-hand side is maximized at $r_0 = 0$ when $K d_0 > 1$ (giving $K^2 \ge K d_0$, i.e., $K \ge d_0$), and is nonpositive when $K d_0 \le 1$. Thus $\psi_\Omega(A) = \max(1, c\rho_\Omega(z))$, attained at $f = b_{\Phi(z)}$ (so $f(z) = 0$) whenever $c\rho_\Omega(z) > 1$.
+
+\paragraph{Case $z_1 \neq z_2$.}
+Set $r := c/|z_2 - z_1| > 0$, $t := \tanh(\rho_\Omega(z_1, z_2)) = |(\Phi(z_2)-\Phi(z_1))/(\Phi(z_2)+\overline{\Phi(z_1)})| \in (0, 1)$, and $\alpha_P := \tanh(\rho_\Omega(z_1, z_2)/2) = t/(1 + \sqrt{1-t^2}) \in (0, 1)$. For any rational $f$ bounded by $1$ on $\Omega$, write $a_j = f(z_j) \in \overline{\D}$; then $f(A)$ is unitarily similar to $M(a_1, a_2) = \bigl(\begin{smallmatrix} a_1 & r(a_2 - a_1) \\ 0 & a_2 \end{smallmatrix}\bigr)$, and Pick's theorem gives the sharp constraint $|(a_2 - a_1)/(1 - \bar{a}_1 a_2)| \le t$, attained by degree-one Blaschke factors. Since $a_2 \mapsto \|M(a_1, a_2)\|$ is convex (hence subharmonic) on the Euclidean disk $\{a_2 : |(a_2 - a_1)/(1 - \bar{a}_1 a_2)| \le t\}$, its maximum for fixed $a_1$ is attained on the Pick boundary $|a_2 - a_1| = t|1 - \bar{a}_1 a_2|$.
+
+For any $K \ge 1$, $\|M\| \le K$ iff $m(a_1, a_2) := (K^2 - |a_1|^2)(K^2 - |a_2|^2) - K^2 r^2 |a_2 - a_1|^2 \ge 0$. Using $|1 - \bar{a}_1 a_2|^2 - |a_2 - a_1|^2 = (1 - |a_1|^2)(1 - |a_2|^2)$, on the Pick boundary at $K = 1$ we have $m(a_1, a_2) = |a_2 - a_1|^2((1 - t^2)/t^2 - r^2)$, so $\psi_\Omega(A) = 1$ iff $r \le \sqrt{1 - t^2}/t$, which is equivalent to $(r + \sqrt{1+r^2})\alpha_P \le 1$. When $r > \sqrt{1-t^2}/t$, set $K := (r + \sqrt{1+r^2})\alpha_P > 1$, so that $4 K^2 r^2 \alpha_P^2 = (K^2 - \alpha_P^2)^2$. Up to a common unimodular rotation (which preserves $\|M\|$), every pair $(a_1, a_2) \in \D^2$ on the Pick boundary admits the hyperbolic-midpoint parameterization
 \[
 a_1 = \frac{w - \alpha_P}{1 - \bar{w}\alpha_P}, \qquad a_2 = \frac{w + \alpha_P}{1 + \bar{w}\alpha_P}, \qquad w \in \D,
 \]
-since $\frac{a_2 - a_1}{1 - \bar{a}_1 a_2} = \frac{2\alpha_P}{1 + \alpha_P^2} = t$. A direct calculation yields
+since $\left|\frac{a_2 - a_1}{1 - \bar{a}_1 a_2}\right| = \frac{2\alpha_P}{1 + \alpha_P^2} = t$. A direct calculation yields
 \begin{align*}
 |a_2 - a_1| &= \frac{2\alpha_P(1 - |w|^2)}{|1 - \bar{w}^2 \alpha_P^2|}, \\
 1 - |a_1|^2 &= \frac{(1 - |w|^2)(1 - \alpha_P^2)}{|1 - \bar{w}\alpha_P|^2}, \qquad
 1 - |a_2|^2 = \frac{(1 - |w|^2)(1 - \alpha_P^2)}{|1 + \bar{w}\alpha_P|^2}.
 \end{align*}
-Let $p := |1 - \bar{w}\alpha_P|^2$ and $q := |1 + \bar{w}\alpha_P|^2$, so $pq = |1 - \bar{w}^2 \alpha_P^2|^2$ and $p + q = 2(1 + |w|^2 \alpha_P^2)$. Expanding $(K^2 - |a_1|^2)(K^2 - |a_2|^2) = (K^2 - 1)^2 + (K^2 - 1)\bigl((1 - |a_1|^2) + (1 - |a_2|^2)\bigr) + (1 - |a_1|^2)(1 - |a_2|^2)$ and multiplying $m(a_1, a_2)$ by $pq / (1 - |w|^2)^2$ gives
+Let $p_0 := |1 - \bar{w}\alpha_P|^2$ and $q_0 := |1 + \bar{w}\alpha_P|^2$, so $p_0 q_0 = |1 - \bar{w}^2 \alpha_P^2|^2$ and $p_0 + q_0 = 2(1 + |w|^2 \alpha_P^2)$. Expanding $(K^2 - |a_1|^2)(K^2 - |a_2|^2) = (K^2 - 1)^2 + (K^2 - 1)((1 - |a_1|^2) + (1 - |a_2|^2)) + (1 - |a_1|^2)(1 - |a_2|^2)$ and multiplying $m(a_1, a_2)$ by $p_0 q_0 / (1 - |w|^2)^2$ gives
 \[
-\frac{pq}{(1 - |w|^2)^2}\,m(a_1, a_2)
-= (K^2 - 1)^2 \frac{pq}{(1 - |w|^2)^2} + (K^2 - 1)(1 - \alpha_P^2) \frac{p + q}{1 - |w|^2} + (1 - \alpha_P^2)^2 - 4 K^2 r^2 \alpha_P^2.
+\frac{p_0 q_0}{(1 - |w|^2)^2}\,m(a_1, a_2)
+= (K^2 - 1)^2 \frac{p_0 q_0}{(1 - |w|^2)^2} + (K^2 - 1)(1 - \alpha_P^2) \frac{p_0 + q_0}{1 - |w|^2} + (1 - \alpha_P^2)^2 - 4 K^2 r^2 \alpha_P^2.
 \]
 For every $w \in \D$, we have the elementary lower bounds
 \[
-\frac{p + q}{1 - |w|^2} = \frac{2(1 + |w|^2\alpha_P^2)}{1 - |w|^2} \ge 2, \qquad
-\frac{pq}{(1 - |w|^2)^2} = \frac{|1 - \bar{w}^2 \alpha_P^2|^2}{(1 - |w|^2)^2} \ge \frac{(1 - |w|^2\alpha_P^2)^2}{(1 - |w|^2)^2} \ge 1,
+\frac{p_0 + q_0}{1 - |w|^2} = \frac{2(1 + |w|^2\alpha_P^2)}{1 - |w|^2} \ge 2, \qquad
+\frac{p_0 q_0}{(1 - |w|^2)^2} = \frac{|1 - \bar{w}^2 \alpha_P^2|^2}{(1 - |w|^2)^2} \ge \frac{(1 - |w|^2\alpha_P^2)^2}{(1 - |w|^2)^2} \ge 1,
 \]
 since $1 - |w|^2 \alpha_P^2 \ge 1 - |w|^2 > 0$, with simultaneous equality at $w = 0$ (i.e., $a_1 = -\alpha_P$, $a_2 = +\alpha_P$). Therefore, for $K > 1$,
 \begin{align*}
-\frac{pq}{(1 - |w|^2)^2}\,m(a_1, a_2)
+\frac{p_0 q_0}{(1 - |w|^2)^2}\,m(a_1, a_2)
 &\ge (K^2 - 1)^2 + 2(K^2 - 1)(1 - \alpha_P^2) + (1 - \alpha_P^2)^2 - 4 K^2 r^2 \alpha_P^2 \\
 &= (K^2 - \alpha_P^2)^2 - 4 K^2 r^2 \alpha_P^2 = 0,
 \end{align*}
-with equality at $w = 0$, attained by a degree-one Blaschke factor mapping $z_1 \mapsto -\alpha_P$ and $z_2 \mapsto +\alpha_P$. This proves~\eqref{eq:2x2_formula} completely, and by~\cite{Paulsen1987}, $\psi_{cb,\Omega}(A) = \psi_\Omega(A)$.
+with equality at $w = 0$, attained by a degree-one Blaschke factor $a : \operatorname{int}(\Omega) \to \D$ mapping $z_1 \mapsto -\alpha_P$ and $z_2 \mapsto +\alpha_P$. This proves the scalar formula in~\eqref{eq:2x2_formula}.
+
+\paragraph{Explicit similarity proof of $\psi_{cb,\Omega}(A) = \psi_\Omega(A)$.}
+Let $K := \psi_\Omega(A) \ge 1$ and choose the conformal map $a : \operatorname{int}(\Omega) \to \D$ with $a(z_1) = -\alpha_P$, $a(z_2) = +\alpha_P$ (taking $\alpha_P = 0$ and $a(z) = 0$ when $z_1 = z_2 = z$). Up to unitary similarity, $B := a(A) = \bigl(\begin{smallmatrix} -\alpha_P & \gamma \\ 0 & \alpha_P \end{smallmatrix}\bigr)$ where $\gamma \ge 0$ satisfies $\|B\| \le K$. If $K = 1$, then $\|B\| \le 1$, so by the completely bounded von Neumann inequality (Sz.-Nagy dilation~\cite[Theorem 2.6]{Paulsen2002}), $\psi_{cb,\Omega}(A) = \psi_{cb,\D}(B) = 1 = K$. If $K > 1$, then $\gamma = (K^2 - \alpha_P^2)/K$ (both when $z_1 \neq z_2$ and when $\alpha_P = 0$, where $\gamma = K$). Define the two orthonormal vectors
+\[
+v_1 := \frac{1}{\sqrt{K^2 + \alpha_P^2}}\begin{pmatrix} -\alpha_P \\ K \end{pmatrix}, \qquad
+u_1 := \frac{1}{\sqrt{K^2 + \alpha_P^2}}\begin{pmatrix} K \\ \alpha_P \end{pmatrix}.
+\]
+Direct multiplication verifies $B v_1 = K u_1$ and $B u_1 = (\alpha_P^2 / K) v_1$, so in the orthonormal basis $\{v_1, u_1\}$, $B$ is strictly anti-diagonal:
+\[
+B = \begin{pmatrix} 0 & \alpha_P^2/K \\ K & 0 \end{pmatrix}.
+\]
+Conjugating by $G := \diag(K, 1)$ in the basis $\{v_1, u_1\}$ (so $\|G\|\|G^{-1}\| = K$) yields
+\[
+G^{-1} B G = \begin{pmatrix} 0 & \alpha_P^2/K^2 \\ 1 & 0 \end{pmatrix},
+\]
+whose singular values are $1$ and $\alpha_P^2/K^2 < 1$, so $\|G^{-1} B G\| = 1$. For any matrix-valued rational function $R : \C \to \C^{m \times n}$ bounded by $1$ on $\Omega$, writing $\widetilde{R} := R \circ a^{-1}$ (bounded by $1$ on $\D$) and applying the completely bounded von Neumann inequality to the contraction $G^{-1} B G$ gives
+\[
+\|R(A)\| = \|\widetilde{R}(B)\| = \|(I_m \otimes G)\,\widetilde{R}(G^{-1} B G)\,(I_n \otimes G^{-1})\| \le \|G\|\|G^{-1}\| = K = \psi_\Omega(A).
+\]
+Thus $\psi_{cb,\Omega}(A) = \psi_\Omega(A)$ holds for every $2 \times 2$ matrix with $\sigma(A) \subset \operatorname{int}(\Omega)$, establishing~\eqref{eq:2x2_formula}.
 
 \paragraph{Curvature sign-flip on $S_\alpha$.}
 On $S_\alpha$ with $s = \pi/(2\alpha)$, the conformal map onto $\C_+$ is $z \mapsto z^s$. For a $2 \times 2$ matrix $A = \bigl(\begin{smallmatrix} z_1 & c \\ 0 & z_2 \end{smallmatrix}\bigr)$ with $z_1 = e^{i\theta_1}, z_2 = e^{x + i\theta_2}$ ($|\theta_j| < \alpha, x \in \R$), $W(A)$ is an ellipse with foci $z_1, z_2$ and minor semi-axis $c/2$; it lies in a half-plane $H$ iff $c^2 \le 4\dist(z_1, \partial H)\dist(z_2, \partial H)$. Applying this to the two boundary half-planes of $S_\alpha$ gives
@@ -543,7 +588,7 @@ Along the conjugate curve $z_1 = e^{i\theta}, z_2 = e^{-i\theta}$ ($0 < \theta <
 \[
 F_{\mathrm{conj}}(\theta; \alpha) = \frac{\sqrt{\sin^2\alpha - \sin^2\theta} + \sin\alpha}{\sin\theta}\,\tan\!\left(\frac{s\theta}{2}\right).
 \]
-Expanding both functions to second order around $0$ using $\sinh(u) = u + u^3/6 + O(u^5)$, $\sqrt{1 + \epsilon} = 1 + \epsilon/2 + O(\epsilon^2)$, $\tanh(u) = u - u^3/3 + O(u^5)$, and $\tan(u) = u + u^3/3 + O(u^5)$ gives
+Expanding both even functions to second order around $0$ using $\sinh(u) = u + u^3/6 + O(u^5)$, $\sqrt{1 + \epsilon} = 1 + \epsilon/2 + O(\epsilon^2)$, $\tanh(u) = u - u^3/3 + O(u^5)$, and $\tan(u) = u + u^3/3 + O(u^5)$ gives
 \begin{align*}
 F_{\mathrm{real}}(x; \alpha) &= \frac{\pi\sin\alpha}{2\alpha} + \frac{\pi}{384\,\alpha^3\sin\alpha}\Bigl(12\alpha^2 - (8\alpha^2 + \pi^2)\sin^2\alpha\Bigr)x^2 + O(x^4), \\
 F_{\mathrm{conj}}(\theta; \alpha) &= \frac{\pi\sin\alpha}{2\alpha} + \frac{\pi}{96\,\alpha^3\sin\alpha}\Bigl((8\alpha^2 + \pi^2)\sin^2\alpha - 12\alpha^2\Bigr)\theta^2 + O(\theta^4).
@@ -557,12 +602,12 @@ By the standard Mittag-Leffler partial fraction expansion of $\csc^2\alpha$,
 \frac{\alpha^2}{\sin^2\alpha} = 1 + \sum_{n=1}^\infty \left(\frac{\alpha^2}{(n\pi - \alpha)^2} + \frac{\alpha^2}{(n\pi + \alpha)^2}\right)
 = 1 + \sum_{n=1}^\infty \sum_{k=1}^\infty 2(2k - 1)\left(\frac{\alpha}{n\pi}\right)^{2k},
 \]
-whose power-series coefficients for all $k \ge 1$ are strictly positive on $(0, \pi)$. Consequently, the third derivative $\psi'''(\alpha) = 12\,(\alpha^2/\sin^2\alpha)'''$ is strictly positive on $(0, \pi/2)$. We have $\psi(0) = 12 - \pi^2 > 0$, $\psi'(0) = 0$ (as $\psi$ is even), $\psi(\pi/4) = 0$, and $\psi(\pi/2) = 0$. If $\psi$ had any additional zero $c \in (0, \pi/2) \setminus \{\pi/4\}$, then $\psi$ would have three zeros in $(0, \pi/2]$; Rolle's theorem would yield at least two zeros of $\psi'$ in $(0, \pi/2)$ in addition to $\psi'(0) = 0$, hence at least two zeros of $\psi''$ in $(0, \pi/2)$, and hence a zero of $\psi'''$ in $(0, \pi/2)$, contradicting $\psi''' > 0$. Since $\psi(0) > 0$ and $\psi''(0) = 8 - 16 = -8 < 0$ while $\psi''' > 0$, $\psi$ has a simple zero at $\pi/4$, is strictly positive on $(0, \pi/4)$, and is strictly negative on $(\pi/4, \pi/2)$. This completes the proof of Theorem~\ref{thm:phase}. \hfill $\square$
+whose power-series coefficients for all $k \ge 1$ are strictly positive on $(0, \pi)$. Consequently, $\psi'''(\alpha) = 12\,(\alpha^2/\sin^2\alpha)''' > 0$ on $(0, \pi/2)$. We have $\psi(0) = 12 - \pi^2 > 0$, $\psi'(0) = 0$ (as $\psi$ is even), $\psi(\pi/4) = 0$, and $\psi(\pi/2) = 0$. If $\psi$ had any additional zero $c \in (0, \pi/2) \setminus \{\pi/4\}$, then $\psi$ would have three zeros in $(0, \pi/2]$; Rolle's theorem would yield at least two zeros of $\psi'$ in $(0, \pi/2)$ in addition to $\psi'(0) = 0$, hence at least two zeros of $\psi''$ in $(0, \pi/2)$, and hence a zero of $\psi'''$ in $(0, \pi/2)$, contradicting $\psi''' > 0$. Since $\psi(0) > 0$ and $\psi''(0) = 8 - 16 = -8 < 0$ while $\psi''' > 0$, $\psi$ has a simple zero at $\pi/4$, is strictly positive on $(0, \pi/4)$, and is strictly negative on $(\pi/4, \pi/2)$. This completes the proof of Theorem~\ref{thm:phase}. \hfill $\square$
 
-\section{Proof of Theorem~\ref{thm:sector4x4}: Refutation of the \texorpdfstring{$\alpha_c = 2\pi/13$}{alpha\_c = 2pi/13} Crossing}
+\section{Proof of Theorem~\ref{thm:sector4x4}: Strict \texorpdfstring{$4 \times 4$}{4x4} Separation Beyond \texorpdfstring{$2\pi/13$}{2pi/13}}
 \label{sec:sector4x4}
 
-\subsection{General \texorpdfstring{$4 \times 4$}{4x4} sector inclusion and \texorpdfstring{$2 \times 2$}{2x2} global upper bound reduction}
+\subsection{General \texorpdfstring{$4 \times 4$}{4x4} inclusion and certified \texorpdfstring{$2 \times 2$}{2x2} global upper bound}
 
 First, for any real symmetric matrix $B \in \R^{4 \times 4}$ and $J_\alpha := \diag(e^{i\alpha}, e^{i\alpha}, e^{-i\alpha}, e^{-i\alpha})$, the matrix $A = B J_\alpha B$ satisfies $W(A) \subset S_\alpha$ automatically: for every $x \in \C^4$, setting $y := Bx$,
 \[
@@ -570,7 +615,7 @@ First, for any real symmetric matrix $B \in \R^{4 \times 4}$ and $J_\alpha := \d
 \]
 since $S_\alpha$ is a convex cone containing $e^{\pm i\alpha}$. Moreover, for any real poles $\gamma_1, \gamma_2, \gamma_3 > 0$, the Blaschke product $f(z) = \prod_{j=1}^3 (z^s - \gamma_j)/(z^s + \gamma_j)$ ($s = \pi/(2\alpha)$) maps $S_\alpha$ into $\overline{\D}$, so $\|f\|_{S_\alpha} \le 1$.
 
-Second, to certify a global upper bound $C(S_\alpha, 2) < K$ for rational $s = p/q$ ($p, q \in \Z_{>0}$) and $K > 1$, let $A \in \C^{2 \times 2}$ be any non-normal matrix with $W(A) \subset S_\alpha$. By unitary similarity, positive scaling, and complex conjugation symmetry of $S_\alpha$, we may place its eigenvalues at $z_1 = e^{i\theta_1}$ and $z_2 = e^{x + i\theta_2}$ with $x \ge 0$, $|\theta_j| < \alpha$, and $\theta_1 + \theta_2 \ge 0$. Because
+Second, to certify a global upper bound $C(S_\alpha, 2) < K$ for rational $s = p/q$ ($p, q \in \Z_{>0}$) and $K > 1$, let $A \in \C^{2 \times 2}$ be any non-normal matrix with $W(A) \subset S_\alpha$. By the same supporting half-plane argument as in Section~\ref{sec:hyperbola}, $\sigma(A) \subset \operatorname{int}(S_\alpha)$. By unitary similarity, positive scaling, and complex conjugation symmetry of $S_\alpha$, we may place its eigenvalues at $z_1 = e^{i\theta_1}$ and $z_2 = e^{x + i\theta_2}$ with $x \ge 0$, $|\theta_j| < \alpha$, and $\theta_1 + \theta_2 \ge 0$. Because
 \[
 \sin(\alpha + \theta_1)\sin(\alpha + \theta_2) - \sin(\alpha - \theta_1)\sin(\alpha - \theta_2) = \sin(2\alpha)\sin(\theta_1 + \theta_2) \ge 0,
 \]
@@ -588,41 +633,69 @@ From~\eqref{eq:2x2_formula}, $\psi_{S_\alpha}(A) < K$ is equivalent to $r_{\math
 \[
 \frac{K^2 - \alpha_P^2}{2K\alpha_P} = \frac{(K^2 - 1) + (K^2 + 1)\sqrt{1 - t^2}}{2Kt}.
 \]
-Substituting $t = |z_2^s - z_1^s|/|z_2^s + \bar{z}_1^s|$, $\sqrt{1 - t^2} = 2 e^{sx/2}\sqrt{\sin(su_1)\sin(su_2)}/|z_2^s + \bar{z}_1^s|$ (since $\cos(s\theta_j) = \sin(s u_j)$), multiplying by $|z_2 - z_1|$, and dividing both sides by $e^{sx/2}$ eliminates the $z_2 = z_1$ singularity identically, giving the exact equivalent inequality
+Substituting $t = |z_2^s - z_1^s|/|z_2^s + \bar{z}_1^s|$, $\sqrt{1 - t^2} = 2 e^{sx/2}\sqrt{\sin(su_1)\sin(su_2)}/|z_2^s + \bar{z}_1^s|$ (since $\cos(s\theta_j) = \sin(su_j)$ and $su_j \in (0, \pi)$), multiplying by $|z_2 - z_1|$, and dividing both sides by $e^{sx/2}$ eliminates the $z_2 = z_1$ singularity identically, giving the exact equivalent inequality
 \begin{equation}
 \label{eq:exact_C2_ineq}
 4K\sqrt{\sin u_1 \sin u_2}\,|Q_s(x, \delta)| < (K^2 - 1)\,N_s(x, \sigma) + 2(K^2 + 1)\sqrt{\sin(su_1)\sin(su_2)},
 \end{equation}
-where we parameterize the triangle $\{u_1, u_2 \ge 0, u_1 + u_2 \le 2\alpha\}$ rectangularly by $\sigma := (u_1 + u_2)/2 \in [0, \alpha]$, $\delta := (u_2 - u_1)/2 = \sigma\tau$ ($\tau \in [-1, 1]$), so that:
+where we parameterize the triangle $\{u_1, u_2 \ge 0, u_1 + u_2 \le 2\alpha\}$ rectangularly by $\sigma := (u_1 + u_2)/2 \in [0, \alpha]$, $\delta := (u_2 - u_1)/2 = \sigma\tau$ ($\tau \in [-1, 1]$), so that $u_1 = \sigma(1-\tau)$, $u_2 = \sigma(1+\tau)$, and:
 \begin{itemize}
 \item $\sin u_1 \sin u_2 = \tfrac{1}{2}(\cos(2\delta) - \cos(2\sigma))$ and $\sin(s u_1)\sin(s u_2) = \tfrac{1}{2}(\cos(2s\delta) - \cos(2s\sigma))$ are both even in $\delta$;
-\item $N_s(x, \sigma) := |z_2^s + \bar{z}_1^s| e^{-sx/2} = \sqrt{2\cosh(sx) - 2\cos(2s\sigma)}$ is independent of $\delta$ and strictly increasing in both $x \ge 0$ and $\sigma \in [0, \alpha]$;
-\item $|Q_s(x, \delta)| := e^{-(s-1)x/2}|(z_2^s - z_1^s)/(z_2 - z_1)| = |\sinh(s(x - 2i\delta)/2)/\sinh((x - 2i\delta)/2)|$ is even in $\delta$ and completely smooth at $x = \delta = 0$.
+\item $N_s(x, \sigma) := |z_2^s + \bar{z}_1^s| e^{-sx/2} = \sqrt{2\cosh(sx) - 2\cos(2s\sigma)}$ is independent of $\delta$ and strictly increasing in both $x \ge 0$ and $\sigma \in [0, \alpha]$ (since $2s\sigma \in [0, \pi]$);
+\item $|Q_s(x, \delta)| := e^{-(s-1)x/2}|(z_2^s - z_1^s)/(z_2 - z_1)| = |\sinh(s(x - 2i\delta)/2)/\sinh((x - 2i\delta)/2)|$ is even in $\delta$ and smooth at $x = \delta = 0$.
 \end{itemize}
-By evenness in $\delta$, it suffices to certify~\eqref{eq:exact_C2_ineq} on the compact box $(x, \sigma, \tau) \in [0, x_{\max}] \times [0, \alpha] \times [0, 1]$. For boundary boxes where $\sigma \to 0$ or $\tau \to 1$, we also divide~\eqref{eq:exact_C2_ineq} by $\sqrt{\sin u_1 \sin u_2}$, replacing $\sqrt{\sin(su_j)/\sin u_j}$ by the smooth Chebyshev quotient $\sqrt{U_{p-1}(\cos(u_j/q))/U_{q-1}(\cos(u_j/q))}$ (where $U_n(\cos\phi) = \sin((n+1)\phi)/\sin\phi$) and bounding $N_s(x, \sigma)/\sqrt{\sin u_1 \sin u_2}$ from below by $\max\bigl(2\sqrt{\frac{\sin(su_1)\sin(su_2)}{\sin u_1 \sin u_2}}, \; N_s(x,\sigma)/\sqrt{\sin u_1 \sin u_2}\bigr)$ (where the first term follows from AM-GM on $\RePart(z_2^s + \bar{z}_1^s) = e^{sx}\sin(su_2) + \sin(su_1)$).
+By evenness in $\delta$, every physical non-normal matrix corresponds to a point $(x, \sigma, \tau) \in [0, x_{\max}] \times (0, \alpha] \times [0, 1)$ where $\sin u_1 \sin u_2 > 0$ strictly.
+
+\paragraph{Complete specification of the FLINT-Arb certification procedure.}
+All enclosures are computed in 40-digit FLINT-Arb ball arithmetic (\texttt{flint.ctx.dps = 40}). For any closed sub-box $B = [x_L, x_H] \times [\sigma_L, \sigma_H] \times [\tau_L, \tau_H] \subset [0, x_{\max}] \times [0, \alpha] \times [0, 1]$, set $\delta_L := \sigma_L \tau_L$ and $\delta_H := \sigma_H \tau_H$. Every nonnegative radicand $R$ is clamped from below at exact zero via $\mathrm{nonneg\_lower}(R) := \max(0, R.\mathrm{lower}())$ (and upper bounds clamped to $\ge 0$) before taking $\sqrt{\cdot}$, so square roots are never applied to negative endpoints. Using monotonicity of $\cos(2\delta)$ on $[0, 2\alpha] \subset [0, \pi]$, $-\cos(2\sigma)$ on $[0, \alpha]$, $\cos(2s\delta)$ and $-\cos(2s\sigma)$ on $[0, \pi]$, and $\cosh(sx)$ on $[0, \infty)$, we compute rigorous endpoints:
+\begin{align*}
+S_{\mathrm{hi}} &:= \max\!\left(0, \; \frac{\cos(2\delta_L) - \cos(2\sigma_H)}{2}\right).\mathrm{upper}() \ge \sup_B (\sin u_1 \sin u_2), \\
+N_{\mathrm{lo}} &:= \sqrt{\mathrm{nonneg\_lower}\bigl(2\cosh(sx_L) - 2\cos(2s\sigma_L)\bigr)}.\mathrm{lower}() \le \inf_B N_s(x,\sigma), \\
+S_{s,\mathrm{lo}} &:= \mathrm{nonneg\_lower}\!\left(\frac{\cos(2s\delta_H) - \cos(2s\sigma_L)}{2}\right) \le \inf_B \bigl(\sin(su_1)\sin(su_2)\bigr),
+\end{align*}
+together with an upper bound $Q_{\mathrm{hi}} \ge \sup_B |Q_s(x, \delta)|$ (computed by monotonicity endpoints at $s = 3$ and by direct complex ball evaluation \texttt{acb} at $s = 9/4$, detailed below). We test two sufficient certification criteria on $B$:
+\begin{enumerate}
+\item \emph{Test 1 (undivided form of~\eqref{eq:exact_C2_ineq}):} Pass $B$ if
+\[
+\bigl(4K\sqrt{S_{\mathrm{hi}}}\,Q_{\mathrm{hi}}\bigr).\mathrm{upper}() < \bigl((K^2 - 1)N_{\mathrm{lo}} + 2(K^2 + 1)\sqrt{S_{s,\mathrm{lo}}}\bigr).\mathrm{lower}().
+\]
+\item \emph{Test 2 (divided form of~\eqref{eq:exact_C2_ineq}, active near $\sigma = 0$ or $\tau = 1$):} Since $u_j \in [0, 2\alpha]$ and $s = p/q$, the smooth ratio $\sin(su_j)/\sin u_j = U_{p-1}(\cos(u_j/q))/U_{q-1}(\cos(u_j/q))$ (where $U_n(\cos\phi) = \sin((n+1)\phi)/\sin\phi$ is the Chebyshev polynomial of the second kind) has no singularity at $u_j = 0$, yielding a nonnegative lower bound $q_{j,\mathrm{lo}} \le \inf_B (\sin(su_j)/\sin u_j)$ and hence $G_{2,\mathrm{lo}} := \bigl(2\sqrt{q_{1,\mathrm{lo}} q_{2,\mathrm{lo}}}\bigr).\mathrm{lower}()$. Moreover, since $su_j \in (0, \pi)$ at every physical point, AM-GM on $\RePart(z_2^s + \bar{z}_1^s) = e^{sx}\sin(su_2) + \sin(su_1)$ gives
+\[
+N_s(x,\sigma) = e^{-sx/2}|z_2^s + \bar{z}_1^s| \ge e^{-sx/2}\RePart(z_2^s + \bar{z}_1^s) \ge 2\sqrt{\sin(su_1)\sin(su_2)}.
+\]
+Dividing by $\sqrt{\sin u_1 \sin u_2} > 0$ gives $N_s(x,\sigma)/\sqrt{\sin u_1 \sin u_2} \ge G_{2,\mathrm{lo}}$ everywhere on $B \cap \{\sigma > 0, \tau < 1\}$; when both $N_{\mathrm{lo}} > 0$ and $S_{\mathrm{hi}} > 0$, we also have $N_s(x,\sigma)/\sqrt{\sin u_1 \sin u_2} \ge (N_{\mathrm{lo}}/\sqrt{S_{\mathrm{hi}}}).\mathrm{lower}()$. Setting $T_{1,\mathrm{lo}} := \max\bigl(G_{2,\mathrm{lo}}, \, (N_{\mathrm{lo}}/\sqrt{S_{\mathrm{hi}}}).\mathrm{lower}()\bigr)$ (or $T_{1,\mathrm{lo}} := G_{2,\mathrm{lo}}$ if $N_{\mathrm{lo}} = 0$ or $S_{\mathrm{hi}} = 0$), pass $B$ if
+\[
+(4K\,Q_{\mathrm{hi}}).\mathrm{upper}() < \bigl((K^2 - 1)T_{1,\mathrm{lo}} + (K^2 + 1)G_{2,\mathrm{lo}}\bigr).\mathrm{lower}().
+\]
+\end{enumerate}
+At every physical point $(x,\sigma,\tau) \in B \cap \{\sigma > 0, \tau < 1\}$, multiplying Test 2 by $\sqrt{\sin u_1 \sin u_2} > 0$ directly implies~\eqref{eq:exact_C2_ineq} (and note that at the degenerate corner $(x,\sigma) = (0,0)$, Test 2 has strictly positive margin $4sK(K-1) > 0$, so boxes touching $\sigma = 0$ or $\tau = 1$ pass in finitely many splits). Starting from the root box $[0, x_{\max}] \times [0, \alpha] \times [0, 1]$, a depth-first stack pops each box $B$, discards $B$ if Test 1 or Test 2 passes, and otherwise bisects $B$ at the midpoint along the axis of largest normalized width $\max\bigl((x_H - x_L)/x_{\max}, \, (\sigma_H - \sigma_L)/\alpha, \, \tau_H - \tau_L\bigr)$. Emptying the stack certifies~\eqref{eq:exact_C2_ineq} on the entire physical domain with $0$ unresolved boxes.
 
 \subsection{Proof of Theorem~\ref{thm:sector4x4}(a): Exact \texorpdfstring{$\Q(\sqrt{3}, i)$}{Q(sqrt(3), i)} witness at \texorpdfstring{$\alpha = \pi/6$}{alpha = pi/6}}
 
-At $\alpha = \pi/6$ ($s = 3$), $e^{\pm i\pi/6} = (\sqrt{3} \pm i)/2 \in \Q(\sqrt{3}, i)$. Because $B_1$ is real symmetric, $W(A_1) \subset S_{\pi/6}$. Since $W(A_1) \subset S_{\pi/6}$ and $A_1$ is invertible ($\det B_1 = \det(D_1 + E_1)\det(D_1 - E_1) = 12 \cdot 36 = 432 \neq 0$), $\sigma(A_1^3) \subset \C_+$, so $A_1^3 + \gamma I$ is invertible for each $\gamma \in \{360, 8000, 225000\}$. Exact Gaussian elimination over $\Q(\sqrt{3}, i)$ in \texttt{verify/verify\_zero\_float.py} (AST audit $(0, 0, 0)$) computes $f_1(A_1) v_1$ with zero rounding error and certifies in exact $\Q(\sqrt{3})$ arithmetic that $\|v_1\|_2^2 = 895$ and
+At $\alpha = \pi/6$ ($s = 3$), $e^{\pm i\pi/6} = (\sqrt{3} \pm i)/2 \in \Q(\sqrt{3}, i)$. Because $B_1$ is real symmetric, $W(A_1) \subset S_{\pi/6}$. Since $A_1$ is invertible ($\det B_1 = \det(D_1 + E_1)\det(D_1 - E_1) = 12 \cdot 36 = 432 \neq 0$), we have $\sigma(A_1) \subset S_{\pi/6} \setminus \{0\}$, so $\sigma(A_1^3) \subset \overline{\C_+}$, and $A_1^3 + \gamma I$ is invertible for each $\gamma \in \{360, 8000, 225000\}$. Exact Gaussian elimination over $\Q(\sqrt{3}, i)$ in \texttt{verify/verify\_zero\_float.py} (AST audit $(0, 0, 0)$) computes $f_1(A_1) v_1$ with zero rounding error and certifies in exact $\Q(\sqrt{3})$ arithmetic that $\|v_1\|_2^2 = 895$ and
 \[
 \|f_1(A_1) v_1\|_2^2 > \left(\frac{1529}{1000}\right)^2 \cdot 895,
 \qquad \frac{\|f_1(A_1) v_1\|_2}{\|v_1\|_2} = 1.5290743641620248\ldots > \frac{1529}{1000}.
 \]
-Independently, our Lean 4.36.0 kernel theorem \texttt{sector\_pi6\_witness\_4x4\_rayleigh} (zero \texttt{sorry}, zero \texttt{native\_decide}, axiom set $\{\texttt{propext}\}$) constructs the pre-image integer vector
+Independently, to eliminate matrix inversion, set
 \[
-u_1 = (6094523+7082528i, \; -6013040-7990203i, \; 7704138+5286934i, \; -8597540-5107084i)^T,
+P_\pm(X) := (X \pm 8\cdot 360 I)(X \pm 8\cdot 8000 I)(X \pm 8\cdot 225000 I),
 \]
-forms $v_{\mathrm{in}} = P_+(8 A_1^3) u_1$ and $w_{\mathrm{out}} = P_-(8 A_1^3) u_1$ in $\Z[\sqrt{3}, i]^4$ (so $w_{\mathrm{out}} = f_1(A_1) v_{\mathrm{in}}$ without matrix inversion), and certifies $1000^2 \|w_{\mathrm{out}}\|_2^2 > 1529^2 \|v_{\mathrm{in}}\|_2^2$ directly in the kernel.
+so that $f_1(A_1) P_+(8 A_1^3) = P_-(8 A_1^3)$. Our Lean 4.36.0 theorem \texttt{\small sector\_pi6\_witness\_4x4\_rayleigh} (axiom set $\{\texttt{propext}\}$) constructs the Gaussian-integer pre-image vector
+\[
+\xi_1 = (6094523+7082528i, \; -6013040-7990203i, \; 7704138+5286934i, \; -8597540-5107084i)^T,
+\]
+forms $v_{\mathrm{in}} = P_+(8 A_1^3) \xi_1$ and $w_{\mathrm{out}} = P_-(8 A_1^3) \xi_1$ in $\Z[\sqrt{3}, i]^4$ (so $w_{\mathrm{out}} = f_1(A_1) v_{\mathrm{in}}$), and formally certifies the exact integer norm inequality $1000^2 \|w_{\mathrm{out}}\|_2^2 > 1529^2 \|v_{\mathrm{in}}\|_2^2$ inside the Lean kernel (while $W(A_1) \subset S_{\pi/6}$, $\|f_1\|_{S_{\pi/6}} \le 1$, and $w_{\mathrm{out}} = f_1(A_1) v_{\mathrm{in}}$ are proved above).
 
-For the global upper bound on $C(S_{\pi/6}, 2)$, at $s = 3$ we have $\sin(3u)/\sin u = 1 + 2\cos(2u)$ and
+For the global upper bound on $C(S_{\pi/6}, 2)$, at $s = 3$ we have $\sin(3u)/\sin u = 1 + 2\cos(2u)$ (decreasing on $[0, \pi/3]$) and
 \[
 |Q_3(x, \delta)| = \sqrt{4\cosh^2 x + 4\cosh x\cos(2\delta) + 4\cos^2(2\delta) - 3},
 \]
-which is strictly increasing in $x \ge 0$ and strictly decreasing in $\delta \in [0, \pi/6]$. Setting $x_{\max} = 11/5$ gives $\psi_{\mathrm{tail}}(11/5) = 1.44212278\ldots < 301/200$, and our FLINT-Arb branch-and-bound certifier verifies~\eqref{eq:exact_C2_ineq} over $[0, 11/5] \times [0, \pi/6] \times [0, 1]$ with $0$ failed boxes for $K = 151/100$ ($21{,}681$ boxes) and for $K = 301/200 = 1.505$ ($115{,}405$ boxes). Hence $C(S_{\pi/6}, 2) < 301/200 < 1529/1000 < C(S_{\pi/6}, 4)$. \hfill $\square$
+which is strictly increasing in $x \ge 0$ and strictly decreasing in $\delta \in [0, \pi/6]$, giving the monotonicity upper bound $Q_{\mathrm{hi}}$ at $(x_H, \delta_L)$ and $q_{j,\mathrm{lo}} = \mathrm{nonneg\_lower}(1 + 2\cos(2 u_{j,H}))$. Setting $x_{\max} = 11/5$ gives $\psi_{\mathrm{tail}}(11/5) = 1.44212278\ldots < 301/200$, and our FLINT-Arb branch-and-bound certifier empties the stack with $0$ unresolved boxes for $K = 151/100$ ($21{,}681$ boxes) and for $K = 301/200 = 1.505$ ($115{,}405$ boxes). Hence $C(S_{\pi/6}, 2) < 301/200 < 1529/1000 < C(S_{\pi/6}, 4)$. \hfill $\square$
 
 \subsection{Proof of Theorem~\ref{thm:sector4x4}(b): Certified witness at \texorpdfstring{$\alpha = 2\pi/9$}{alpha = 2pi/9}}
 
-At $\alpha = 2\pi/9 = 40^\circ$ ($s = 9/4$), $B_2$ is real symmetric, so $W(A_2) \subset S_{2\pi/9}$. Let $P = \bigl(\begin{smallmatrix} 0 & I_2 \\ I_2 & 0 \end{smallmatrix}\bigr)$ be the block-swap involution. Because $P B_2 P = B_2$ and $P J_{2\pi/9} P = \overline{J_{2\pi/9}}$, we have $P A_2 P = \overline{A_2}$. Consequently, $\Tr(A_2^k) = \Tr(P A_2^k P) = \overline{\Tr(A_2^k)} \in \R$ for every $k \ge 1$, so by Newton's identities the characteristic polynomial $p_{A_2}(x) = \det(xI - A_2) = x^4 - e_1 x^3 + e_2 x^2 - e_3 x + e_4$ has strictly real coefficients. Evaluating $p_{A_2}(x)$ in FLINT-Arb (40-digit precision) confirms strict sign changes on the four disjoint positive rational intervals $[89/10, 90/10]$, $[149/10, 150/10]$, $[245, 247]$, and $[482, 483]$, isolating all four eigenvalues of $A_2$ by the Intermediate Value Theorem into disjoint real balls:
+At $\alpha = 2\pi/9 = 40^\circ$ ($s = 9/4$), $B_2$ is real symmetric, so $W(A_2) \subset S_{2\pi/9}$. Let $P = \bigl(\begin{smallmatrix} 0 & I_2 \\ I_2 & 0 \end{smallmatrix}\bigr)$ be the block-swap involution. Because $P B_2 P = B_2$ and $P J_{2\pi/9} P = \overline{J_{2\pi/9}}$, we have $P A_2 P = \overline{A_2}$. Consequently, for every $x \in \R$, $p_{A_2}(x) = \det(xI - A_2) = \det(xI - P A_2 P) = \det(xI - \overline{A_2}) = \overline{p_{A_2}(x)}$, so the characteristic polynomial $p_{A_2}(x)$ has strictly real coefficients (evaluated via Newton's identities in FLINT-Arb at 40-digit precision in \texttt{verify/verify\_zero\_float.py}). Sign evaluation of $p_{A_2}(x)$ confirms strict sign changes on the four disjoint positive rational intervals $[89/10, 90/10]$, $[149/10, 150/10]$, $[245, 247]$, and $[482, 483]$, isolating all four eigenvalues of $A_2$ by the Intermediate Value Theorem into disjoint real balls:
 \[
 \lambda_1 = 8.9049038\ldots, \quad \lambda_2 = 14.9380017\ldots, \quad \lambda_3 = 245.9555304\ldots, \quad \lambda_4 = 482.4572071\ldots
 \]
@@ -634,16 +707,20 @@ is exact. Evaluating $f_2(A_2) v_2$ in FLINT-Arb (\texttt{acb\_mat}) with $\|v_2
 \[
 \frac{\|f_2(A_2) v_2\|_2}{\|v_2\|_2} = 1.4525799150911844\ldots > \frac{14525}{10000} = 1.4525.
 \]
-For the global upper bound on $C(S_{2\pi/9}, 2)$, at $s = 9/4$ we use the smooth hyperbolic quotient $Q_{9/4}(x, \delta) = \bigl(1 + 2\cosh(2w) + 2\cosh(4w) + 2\cosh(6w) + 2\cosh(8w)\bigr)/\bigl(2\cosh w + 2\cosh(3w)\bigr)$ with $w = (x - 2i\delta)/8$, together with $\sin(9u/4)/\sin u = U_8(\cos(u/4))/U_3(\cos(u/4))$. Setting $x_{\max} = 14/5$ gives $\psi_{\mathrm{tail}}(14/5) = 1.39297707\ldots < 1448/1000$, and FLINT-Arb certifies~\eqref{eq:exact_C2_ineq} over $[0, 14/5] \times [0, 2\pi/9] \times [0, 1]$ in $154{,}279$ boxes with $0$ failures for $K = 1448/1000 = 1.448$. Hence $C(S_{2\pi/9}, 2) < 1448/1000 < 14525/10000 < C(S_{2\pi/9}, 4)$. \hfill $\square$
+For the global upper bound on $C(S_{2\pi/9}, 2)$, at $s = 9/4$ we enclose $|Q_{9/4}(x, \delta)|$ on $B$ via direct complex ball arithmetic on
+\[
+Q_{9/4}(x, \delta) = \frac{1 + 2\cosh(2w) + 2\cosh(4w) + 2\cosh(6w) + 2\cosh(8w)}{2\cosh w + 2\cosh(3w)},
+\]
+with $w = ([x_L, x_H] - 2i[\delta_L, \delta_H])/8$, and enclose $\sin(9u_j/4)/\sin u_j = U_8(\cos(u_j/4))/U_3(\cos(u_j/4))$ on the interval enclosures of the symmetric pair $\{u_1, u_2\} = \{\sigma(1+\tau), \sigma(1-\tau)\}$. Setting $x_{\max} = 14/5$ gives $\psi_{\mathrm{tail}}(14/5) = 1.39297707\ldots < 1448/1000$, and FLINT-Arb empties the stack over $[0, 14/5] \times [0, 2\pi/9] \times [0, 1]$ in $154{,}279$ boxes with $0$ unresolved boxes for $K = 1448/1000 = 1.448$. Hence $C(S_{2\pi/9}, 2) < 1448/1000 < 14525/10000 < C(S_{2\pi/9}, 4)$. \hfill $\square$
 
 \begin{remark}[Numerical continuation across $(2\pi/13, \pi/4)$]
-Non-certified numerical continuation of the symmetric ansatz $B = \bigl(\begin{smallmatrix} D & E \\ E & D \end{smallmatrix}\bigr)$ ($D$ diagonal, $E = E^T$, $\gamma_1\gamma_3 = \gamma_2^2$) yields $4 \times 4$ norms strictly exceeding $C(S_\alpha, 2)$ across the entire range $\alpha \in [28^\circ, 44.5^\circ]$ (for example, $1.531530$ vs.\ $1.504043$ at $30^\circ$, $1.485295$ vs.\ $1.471000$ at $36^\circ$, $1.453503$ vs.\ $1.446757$ at $40^\circ$, and $1.417882$ vs.\ $1.417574$ at $44.5^\circ$) before pinching smoothly to $\sqrt{2}$ at $\alpha = 45^\circ$. This explains how an unconstrained continuation in~\cite{Crouzeix2016} could jump onto the $d = 2$ branch prematurely near $2\pi/13$, while supporting Crouzeix's conjecture $C(S_{\pi/4}, 4) = \sqrt{2}$.
+Non-certified numerical continuation of the symmetric ansatz $B = \bigl(\begin{smallmatrix} D & E \\ E & D \end{smallmatrix}\bigr)$ ($D$ diagonal, $E = E^T$, $\gamma_1\gamma_3 = \gamma_2^2$) yields $4 \times 4$ norms strictly exceeding $C(S_\alpha, 2)$ across the range $\alpha \in [28^\circ, 44.5^\circ]$ (specifically $1.531530$ vs.\ $1.504043$ at $30^\circ$, $1.485295$ vs.\ $1.471000$ at $36^\circ$, $1.453503$ vs.\ $1.446757$ at $40^\circ$, and $1.417882$ vs.\ $1.417574$ at $44.5^\circ$) before approaching $\sqrt{2}$ as $\alpha \to 45^\circ$, consistent with Crouzeix's conjecture $C(S_{\pi/4}, 4) = \sqrt{2}$.
 \end{remark}
 
 \section{Formal and Computational Verification Summary}
 \label{sec:verification}
 
-All algebraic identities, exact-field computations, interval enclosures, and adversarial controls are publicly archived in our MIT-licensed verification repository (\url{https://github.com/lluiseriksson/crouzeix-hyperbola-sector-blaschke}) across four independent layers:
+All algebraic identities, exact-field computations, interval enclosures, and adversarial controls are publicly archived in our MIT-licensed verification repository (\url{https://github.com/lluiseriksson/crouzeix-hyperbola-sector-blaschke}) across four independent layers (Table~\ref{tab:verify}). In Lean 4.36.0 (\texttt{leanprover/lean4:v4.36.0}), the 14 formally audited theorems in \texttt{lean/CrouzeixHyperbola.lean} cover the elliptic identities~\eqref{eq:elliptic_sep} and~\eqref{eq:orth_im} to~\eqref{eq:norm12prod}, the weighted Cauchy-Schwarz cancellation, the unitarity of $M(t)$, the complex Vieta trace-imaginary identities for $Q_t$, the quarter-plane algebraic identities~\eqref{eq:parallelogram} and~\eqref{eq:quad_pos}, the $2 \times 2$ critical ratio identity, the symmetry of $B_1$, and the exact $\Z[\sqrt{3},i]$ norm inequality for Theorem~\ref{thm:sector4x4}(a); individual theorems depend on $\{\texttt{propext}\}$ (including \texttt{sector\_pi6\_witness\_4x4\_rayleigh}) or $\{\texttt{propext}, \texttt{Quot.sound}\}$, with zero \texttt{Classical.choice}.
 \begin{table}[h]
 \centering
 \small
@@ -654,7 +731,7 @@ Layer & Artifact & Verified Scope \\
 Exact / Arb & \texttt{verify/verify\_zero\_float.py} & AST $(0,0,0)$; Thms 1 to 3 identities; Thm 4(a) $\Q(\sqrt{3},i)$ and 115,405-box Arb; Thm 4(b) IVT+LS and 154,279-box Arb \\
 50-digit HP & \texttt{verify/hp\_check.py} & 50-digit \texttt{mpmath} check of Thms 1 to 4 (\texttt{HP\_ALL\_PASS}) \\
 Test suite & \texttt{tests/test\_crouzeix\_theorems.py} & 9/9 \texttt{pytest -W error} tests including adversarial exterior matrices \\
-Lean 4.36.0 & \texttt{lean/CrouzeixHyperbola.lean} & 14 theorems, \texttt{Init}-only, \texttt{-DwarningAsError=true}, axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ \\
+Lean 4.36.0 & \texttt{lean/CrouzeixHyperbola.lean} & 14 theorems, \texttt{Init}-only, \texttt{-DwarningAsError=true}, combined axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ \\
 \bottomrule
 \end{tabular}
 \caption{Summary of multi-layer verification artifacts. Note: in Theorem~\ref{thm:sector4x4}(a), the looser bound $C(S_{\pi/6},2) < 151/100$ is also certified in $21{,}681$ boxes.}

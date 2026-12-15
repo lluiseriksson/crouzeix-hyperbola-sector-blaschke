@@ -2,9 +2,9 @@
 # Algebraic Core Formalization (Lean 4.36.0, Init-only, Constructive)
 
 Formalizes the universally quantified algebraic identities underlying Theorems 1 to 4
-and the exact `Z[sqrt(3), i]` 4x4 witness at `alpha = pi/6` (Theorem 4(a)) for:
-  "Sharp Degree-One Blaschke Bounds, 2x2 Resolution of Crouzeix's Hyperbola
-   Problem, and 4x4 Sector Separation Beyond 2*pi/13"
+and the exact `Z[sqrt(3), i]` 4x4 witness norm inequality at `alpha = pi/6` (Theorem 4(a)) for:
+  "All-Dimension Degree-One Blaschke Bounds, Resolution of Crouzeix's Hyperbola
+   Problem at alpha = pi/4 and d = 2, and Strict 4x4 Sector Separation Beyond 2*pi/13"
   Author: Lluis Eriksson
 
 Zero external dependencies (Init-only); axioms strictly subseteq `{propext, Quot.sound}`
@@ -599,24 +599,52 @@ theorem unitary_Mt_row_norm_identity (t : Int) :
 /-! ## Section 2: Theorem 2(a) Strict Non-Attainment on Omega_{pi/4} -/
 
 private def eQt1L : PolyExpr :=
-  .add (.add (.mul (.const 2) (cube eT)) (.mul (.const 3) eT)) (.mul eT (.add (sq eT) (.const 2)))
-private def eQt1R : PolyExpr := .mul eT (.add (.mul (.const 3) (sq eT)) (.const 5))
+  .sub (.mul eT (.add (sq eT) (.const 2))) (.add (.mul (.const 2) (cube eT)) (.mul (.const 3) eT))
+private def eQt1R : PolyExpr := .neg (.mul eT (.add (sq eT) (.const 1)))
 private def eQt2L : PolyExpr := .add (.const 1) (.mul (sq eT) (.add (sq eT) (.const 2)))
 private def eQt2R : PolyExpr := sq (.add (sq eT) (.const 1))
 
 theorem Qt_trace_im_identities (b beta : Int) (hb : beta * beta = b * b + 2) :
-    ((2 * (b * (b * b)) + 3 * b) + b * (beta * beta) = b * (3 * (b * b) + 5)) ∧
-    (1 + (b * b) * (beta * beta) = (b * b + 1) * (b * b + 1)) := by
-  rw [hb]
+    let ar := (1 : Int)
+    let ai := -(b * beta)
+    let Br := -beta
+    let Bi := 2 * (b * (b * b)) + 3 * b
+    ((-Br) * (-ai) + (-Bi) * ar = -(b * (b * b + 1))) ∧
+    (ar * ar + ai * ai = (b * b + 1) * (b * b + 1)) := by
+  dsimp only
+  have h1 : - -beta * - -(b * beta) + -(2 * (b * (b * b)) + 3 * b) * 1
+      = b * (beta * beta) - (2 * (b * (b * b)) + 3 * b) := by
+    let env : Nat → Int | 0 => b | 1 => beta | _ => 0
+    have heq : ((- -beta) * (- -(b * beta)) + -(2 * (b * (b * b)) + 3 * b) * 1)
+        = (b * (beta * beta) - (2 * (b * (b * b)) + 3 * b)) := by
+      have : ∀ x y : Int, (- -x) * (- -(y * x)) + -(2 * (y * (y * y)) + 3 * y) * 1
+          = y * (x * x) - (2 * (y * (y * y)) + 3 * y) := by
+        intro x y
+        let e : Nat → Int | 0 => x | 1 => y | _ => 0
+        exact poly_eq_of_beq e
+          (.add (.mul (.neg (.neg (.var 0))) (.neg (.neg (.mul (.var 1) (.var 0)))))
+                (.mul (.neg (.add (.mul (.const 2) (cube (.var 1))) (.mul (.const 3) (.var 1)))) (.const 1)))
+          (.sub (.mul (.var 1) (sq (.var 0)))
+                (.add (.mul (.const 2) (cube (.var 1))) (.mul (.const 3) (.var 1))))
+          rfl
+      exact this beta b
+    exact heq
+  have h2 : (1 : Int) * 1 + -(b * beta) * -(b * beta) = 1 + (b * b) * (beta * beta) := by
+    let e : Nat → Int | 0 => b | 1 => beta | _ => 0
+    exact poly_eq_of_beq e
+      (.add (.mul (.const 1) (.const 1)) (.mul (.neg (.mul (.var 0) (.var 1))) (.neg (.mul (.var 0) (.var 1)))))
+      (.add (.const 1) (.mul (sq (.var 0)) (sq (.var 1))))
+      rfl
+  rw [h1, h2, hb]
   let env : Nat → Int | 0 => b | _ => 0
   constructor
   · exact poly_eq_of_beq env eQt1L eQt1R rfl
   · exact poly_eq_of_beq env eQt2L eQt2R rfl
 
 theorem Qt_trace_im_strictly_pos (b : Int) (hb : 0 < b) :
-    0 < b * (3 * (b * b) + 5) := by
+    0 < b * (b * b + 1) := by
   have h1 : 0 ≤ b * b := Int.mul_nonneg (Int.le_of_lt hb) (Int.le_of_lt hb)
-  have h2 : 0 < 3 * (b * b) + 5 := by omega
+  have h2 : 0 < b * b + 1 := by omega
   exact Int.mul_pos hb h2
 
 /-! ## Section 3: Theorem 1(b) Quarter-Plane S_{pi/4} Algebraic Identities -/
