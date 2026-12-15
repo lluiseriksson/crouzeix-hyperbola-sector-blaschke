@@ -1,0 +1,9 @@
+name = "CrouzeixHyperbola"
+version = "0.1.0"
+defaultTargets = ["CrouzeixHyperbola"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "CrouzeixHyperbola"

@@ -1,0 +1,16 @@
+import CrouzeixHyperbola
+
+#print axioms CrouzeixHyperbola.elliptic_separation_identity
+#print axioms CrouzeixHyperbola.elliptic_product_d1_d2
+#print axioms CrouzeixHyperbola.elliptic_column_orthogonality
+#print axioms CrouzeixHyperbola.elliptic_norm_identities
+#print axioms CrouzeixHyperbola.elliptic_weighted_cs_cancellation
+#print axioms CrouzeixHyperbola.unitary_Mt_row_norm_identity
+#print axioms CrouzeixHyperbola.Qt_trace_im_identities
+#print axioms CrouzeixHyperbola.Qt_trace_im_strictly_pos
+#print axioms CrouzeixHyperbola.quarter_plane_contraction_decomp
+#print axioms CrouzeixHyperbola.quarter_plane_parallelogram_identity
+#print axioms CrouzeixHyperbola.quadratic_positivity_algebraic_equiv
+#print axioms CrouzeixHyperbola.c_crit_cancellation_identity
+#print axioms CrouzeixHyperbola.witnessB_pi6_symm
+#print axioms CrouzeixHyperbola.sector_pi6_witness_4x4_rayleigh
